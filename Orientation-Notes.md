@@ -14,6 +14,8 @@ Units are defined as a triple: N/V/H where:
 ## Transactions
 Supported transactions are noted above. A transaction is considered a _**"proposal to change on-chain UOM"**_ and for each proposal voting will occur to determine whether to accept the proposal (CRU) or not. 
 
+Transaction instructions are received by a TransactionProcessor Handler. When constructing a TransactionProcessor an entry point (url) is required. This can be either hardcoded in the image Dockerfile settings or provided at the `docker run...` command line, or both.
+
 ## Reference model
 As part of this development, the sawtooth/family/settings transaction processor is based on managing changes to "settings" and forms a reasonable model for applying this framework to Units of Measure.
 
