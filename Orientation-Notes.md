@@ -11,9 +11,16 @@ Units are defined as a triple: N/V/H where:
 * V = Value of unit
 * H = Hash? (Unique, what is the hash of the transaction against the unit?)
 
+## Family Registration
+
+It would appear that in order to conduct business, the validator (or validator network) needs to be aware of the transaction family. See [Configuring Transaction Family](https://github.com/arthurgreef/sawtooth-core/blob/master/docs/source/app_developers_guide/docker.rst#configuring-the-list-of-transaction-families)
+
+If that is the case we would need to register a UOM family? Seems pretty straight forward but I am having trouble with the command as per the documentation in that it does not recognize `sawtooth setting --list ...`
+
 ## Transactions
 Supported transactions are noted above. A transaction is considered a _**"proposal to change on-chain UOM"**_ and for each proposal voting will occur to determine whether to accept the proposal (CRU) or not. 
 
+**Key Knowledge - Transaction Processing**
 Transaction instructions are received by a TransactionProcessor Handler. When constructing a TransactionProcessor an entry point (url) is required. This can be either hardcoded in the image Dockerfile settings or provided at the `docker run...` command line, or both.
 
 ## Reference model
