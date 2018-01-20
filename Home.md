@@ -22,7 +22,9 @@ Located in the examples folder, I've successfully created [uom_intkey](https://g
 
 To test this I need to submit transactions, which is possible with the `sawtooth-rest-api-default` interface, one would do something similar to:
 
-```curl --request POST --header "Content-Type: application/octet-stream" --data-binary @filename "http://localhost:8008/batches"```
+```console
+curl --request POST --header "Content-Type: application/octet-stream" --data-binary @filename "http://localhost:8008/batches"
+```
 
 Where` @filename `contains an encoded transaction as per [Transaction Creation](https://sawtooth.hyperledger.org/docs/core/releases/1.0.0rc6/_autogen/txn_submit_tutorial.html#)
 
