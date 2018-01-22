@@ -35,34 +35,14 @@ $ docker build . -t uomkey
 
 ### Incorporating uomkey as part of the sawtooth composition
 
-```console
-
-# Locate the local composition instructions
-
-$ cd ~/sawtooth/core/docker/compose
-
-# Using pico or favorite editor
-
-$ pico sawtooth-local.yaml
-
-# Add the following block somewhere in the file and save
-
-  uomkey-tp:
-    image: uomkey
-    container_name: uomkey-local
-    volumes:      
-      - ~/sawtooth-uom/examples/uom_intkey:/uomkey
-    depends_on:
-      - validator
-    command: tcp://validator:4004
-```
+A sawtooth-uom ready composition is in this repos example directory
 
 ### Start the local composition
 
 ```console
 
-$ cd ~/sawtooth-core
-$ docker-compose -f docker/compose/sawtooth-local.yaml up
+$ cd ~/sawtooth-uom/examples
+$ docker-compose -f sawtooth-local.yaml up
 
 # You will see this beautiful line in the log being produced
 
@@ -77,9 +57,9 @@ uomkey-local        | UOM TP Ready for execution. Entering event thread
 
 # log into the client image
 
-$ cd ~/sawtooth-core
+$ cd ~/sawtooth-uom/examples
 
-$ docker-compose -f docker/compose/sawtooth-local.yaml exec client bash
+$ docker-compose -f sawtooth-local.yaml exec client bash
 
 # Generate and run a transaction batch
 root@a0d42cccf53a:~# intkey create_batch --count 10 --key-count 5
