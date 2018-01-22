@@ -81,12 +81,12 @@ $ cd ~/sawtooth-core
 
 $ docker-compose -f docker/compose/sawtooth-local.yaml exec client bash
 
-root@a0d42cccf53a:/project/sawtooth-core# apt-get update
-root@a0d42cccf53a:/project/sawtooth-core# apt-get install nano
-root@a0d42cccf53a:/project/sawtooth-core# cd ./sdk/examples/intkey_python/sawtooth_intkey/client_cli/
-root@a0d42cccf53a:/project/sawtooth-core/sdk/examples/intkey_python/sawtooth_intkey/client_cli# nano create_batch.py
+root@a0d42cccf53a:# apt-get update
+root@a0d42cccf53a:# apt-get install nano
+root@a0d42cccf53a:# cd ./sdk/examples/intkey_python/sawtooth_intkey/client_cli/
+root@a0d42cccf53a:# nano create_batch.py
 # Find the family 'intkey' and change to 'uomkey', save the file
-root@a0d42cccf53a:/project/sawtooth-core/sdk/examples/intkey_python/sawtooth_intkey/client_cli# cd ~/
+root@a0d42cccf53a:# cd ~/
 
 # Generate and run a transaction batch
 root@a0d42cccf53a:~# intkey create_batch --count 10 --key-count 5
