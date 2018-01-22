@@ -21,7 +21,7 @@ How I reset my environment to get to version 1.0 of HL/ST.
 
 Contrary to previous beliefs, one does not need to develop from within a sawtooth sdk image.
 
-## uomkey (macos)
+## uomkey example (java, macos)
 
 ### Building the uomkey image
 
