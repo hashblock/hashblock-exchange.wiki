@@ -5,9 +5,9 @@ A block chain transaction technology that enables units-of-measure management (e
 * An individual unit (e.g. bag) can be created, requested, updated and decommissioned (CRUD)
 * Units have properties 
 * Unit and property manipulations are proposed and voted on before an update to the UOM block-chain can occur
-* May be related to resources (e.g. 'peanuts')
+* Unit may be related to resources (e.g. 'peanuts')
 * Resources are, themselves, other block chain entities. (project: sawtooth-resources)
-* Transactions for a 'unit of resource(s)' are handled by qwerty? quelch? susquash?... whatever that project will be called
+* Transactions for a 'unit of resource(s)' are handled by qwerty? quelch? susquash? quantico?... whatever that project will be called
 
 ## Challenges
 Oh yeah...
