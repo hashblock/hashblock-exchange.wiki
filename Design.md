@@ -18,7 +18,7 @@ The sawtooth Settings transaction processor supports the proposing and voting pr
 
 ## Protobuffs
 
-Protobuffs (protocol buffers) declares messages (verb) and their content layout (properties) to support serializing and de-serializing payloads. There is a compiler which converts the file into language specific code as functions for working with the message payloads.
+Protobuffs (protocol buffers) declares messages (verb) and their content layout (properties) to support serializing, de-serializing and inspection of payloads. There is a compiler which converts the file into language specific code as functions for working with the message payloads.
 
 The supporting verbs are focused on actions handled by the Settings Transaction Processor (TP). For example, to handle the verb PROPOSE, protobuff declares:
 ```python
