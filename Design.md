@@ -22,10 +22,10 @@ Protobuffs (protocol buffers) declares messages (verb) and their content layout 
 
 The supporting verbs are focused on actions handled by the Settings Transaction Processor (TP). For example, to handle the verb PROPOSE, protobuff declares:
 ```python
-// Setting Proposal
+// UOM Proposal
 //
 // This message proposes a change in a setting value.
-message SettingProposal {
+message UOMProposal {
     // The setting key.  E.g. sawtooth.config.authorization_type
     // is the first element in the payload of type string
     string setting = 1;
@@ -38,6 +38,6 @@ message SettingProposal {
     string nonce = 3;
 } 
 ```
-_**Axiom: We will need protobuff for sawtooth-uom.**_
+_**Axiom: We will provide protobuff for sawtooth-uom.**_
 
  
