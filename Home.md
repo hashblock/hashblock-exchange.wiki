@@ -126,3 +126,13 @@ uomkey-local   | UOM encodeState called
 uomkey-local   | Jan 22, 2018 10:54:16 AM sawtooth.uom.intkey.IntegerKeyHandler apply
 uomkey-local   | INFO: Verb: inc Name: LMlmkn value: 2
 ```
+
+### Python Development
+
+## Unit Testing
++ [Unit test framework](http://pythontesting.net/framework/unittest/unittest-introduction/). 
+
+## Running sawtooth settings tests
+```bash
+export PYTHONPATH=${PYTHONPATH}:/project/sawtooth-core/families/settings:/project/sawtooth-core/families/settings/sawtooth_settings:/project/sawtooth-core/sdkpythonbuildlib:/project/sawtooth-core/sdk/python/build/lib:/project/sawtooth-core/signing/build/lib
+```
