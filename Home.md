@@ -134,6 +134,28 @@ uomkey-local   | INFO: Verb: inc Name: LMlmkn value: 2
 
 ## Running sawtooth settings tests
 
+# Run test
+Add an test_tp_settings_override.yaml file with the following content to prevent the test container from exiting.
+```
+version: "2.1"
+
+services:
+
+  test-tp-settings:
+    command: ["tail", "-f", "/dev/null"]
+'''
+Run the following command in one shell.
+```bash
+export SAWTOOTH_CORE=$(pwd)
+export ISOLATION_ID=latest
+docker-compose -p latest -f ./families/settings/tests/test_tp_settings.yaml -f ./families/settings/tests/test_tp_settings_override.yaml up
+```
+In a second shell run the following command to open a shell to the test container.
+```bash
+docker-compose -p latest -f ./families/settings/tests/test_tp_settings.yaml exec test-tp-settings bash
+```
+
+# import test to python in a container
 Export PYTHONPATH to the python module folders.
 
 ```bash
