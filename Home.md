@@ -130,7 +130,7 @@ uomkey-local   | INFO: Verb: inc Name: LMlmkn value: 2
 ### Python Development
 
 ## Unit Testing
-+ [Unit test framework](http://pythontesting.net/framework/unittest/unittest-introduction/). 
++ [Unit test framework](http://docs.python.org/3/library/unittest.html). 
 
 ## Running sawtooth settings tests
 
