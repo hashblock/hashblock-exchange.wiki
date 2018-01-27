@@ -154,6 +154,16 @@ In a second shell run the following command to open a shell to the test containe
 ```bash
 docker-compose -p latest -f ./families/settings/tests/test_tp_settings.yaml exec test-tp-settings bash
 ```
+Run python3 in the container and then execute a test.
+
+```python
+>>> import unittest
+>>> from test_tp_settings import *
+>>> ts=unittest.TestSuite()
+>>> ts.addTest(TestSettings('test_allow_set_authorized_keys_when_initially_empty'))
+>>> tr=unittest.TestResult()
+>>> ts.run(tr)
+```
 
 # import test to python in a container
 Export PYTHONPATH to the python module folders.
