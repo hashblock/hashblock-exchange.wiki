@@ -133,6 +133,9 @@ uomkey-local   | INFO: Verb: inc Name: LMlmkn value: 2
 + [Unit test framework](http://pythontesting.net/framework/unittest/unittest-introduction/). 
 
 ## Running sawtooth settings tests
+
+Export PYTHONPATH to the python module folders.
+
 ```bash
 export PYTHONPATH=${PYTHONPATH}:/project/sawtooth-core/families/settings:/project/sawtooth-core/families/settings/sawtooth_settings:/project/sawtooth-core/sdkpythonbuildlib:/project/sawtooth-core/sdk/python/build/lib:/project/sawtooth-core/signing/build/lib
 ```
