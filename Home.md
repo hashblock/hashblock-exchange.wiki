@@ -136,14 +136,14 @@ uomkey-local   | INFO: Verb: inc Name: LMlmkn value: 2
 
 ### Run test
 Add an test_tp_settings_override.yaml file with the following content to prevent the test container from exiting.
-```
+```console
 version: "2.1"
 
 services:
 
   test-tp-settings:
     command: ["tail", "-f", "/dev/null"]
-'''
+```
 Run the following command in one shell.
 ```bash
 export SAWTOOTH_CORE=$(pwd)
@@ -164,10 +164,8 @@ Run python3 in the container and then execute a test.
 >>> tr=unittest.TestResult()
 >>> ts.run(tr)
 ```
-
-# import test to python in a container
+## import test to python in a container
 Export PYTHONPATH to the python module folders.
-
 ```bash
 export PYTHONPATH=${PYTHONPATH}:/project/sawtooth-core/families/settings:/project/sawtooth-core/families/settings/sawtooth_settings:/project/sawtooth-core/sdkpythonbuildlib:/project/sawtooth-core/sdk/python/build/lib:/project/sawtooth-core/signing/build/lib
 ```
