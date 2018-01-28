@@ -127,14 +127,14 @@ uomkey-local   | Jan 22, 2018 10:54:16 AM sawtooth.uom.intkey.IntegerKeyHandler 
 uomkey-local   | INFO: Verb: inc Name: LMlmkn value: 2
 ```
 
-### Python Development
+## Python Development
 
-## Unit Testing
+### Unit Testing
 + [Unit test framework](http://docs.python.org/3/library/unittest.html). 
 
 ## Running sawtooth settings tests
 
-# Run test
+### Run test
 Add an test_tp_settings_override.yaml file with the following content to prevent the test container from exiting.
 ```
 version: "2.1"
