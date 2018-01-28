@@ -65,68 +65,6 @@ $ docker-compose -f sawtooth-local.yaml exec client bash
 root@a0d42cccf53a:~# intkey create_batch --count 10 --key-count 5
 root@a0d42cccf53a:~# intkey load -f batches.intkey -U http://rest-api:8008
 ```
-At this point you will see something like the following in the sawtooth screen:
-```console
-uomkey-local   | UOM in apply!!!
-uomkey-local   | UOM decodePayload called
-uomkey-local   | OyAHTT
-uomkey-local   | apply verb dec
-uomkey-local   | UOM decodeState called
-uomkey-local   | UOM encodeState called
-uomkey-local   | Jan 22, 2018 10:54:16 AM sawtooth.uom.intkey.IntegerKeyHandler apply
-uomkey-local   | INFO: Verb: dec Name: OyAHTT value: 8
-uomkey-local   | UOM family name requested
-uomkey-local   | UOM version requested
-uomkey-local   | UOM in apply!!!
-uomkey-local   | UOM decodePayload called
-uomkey-local   | OyAHTT
-uomkey-local   | apply verb dec
-uomkey-local   | UOM decodeState called
-uomkey-local   | UOM encodeState called
-uomkey-local   | Jan 22, 2018 10:54:16 AM sawtooth.uom.intkey.IntegerKeyHandler apply
-uomkey-local   | INFO: Verb: dec Name: OyAHTT value: 1
-uomkey-local   | UOM family name requested
-uomkey-local   | UOM version requested
-uomkey-local   | UOM in apply!!!
-uomkey-local   | UOM decodePayload called
-uomkey-local   | OyAHTT
-uomkey-local   | apply verb inc
-uomkey-local   | UOM decodeState called
-uomkey-local   | UOM encodeState called
-uomkey-local   | Jan 22, 2018 10:54:16 AM sawtooth.uom.intkey.IntegerKeyHandler apply
-uomkey-local   | INFO: Verb: inc Name: OyAHTT value: 1
-uomkey-local   | UOM family name requested
-uomkey-local   | UOM version requested
-uomkey-local   | UOM in apply!!!
-uomkey-local   | UOM decodePayload called
-uomkey-local   | LMlmkn
-uomkey-local   | apply verb inc
-uomkey-local   | UOM decodeState called
-uomkey-local   | UOM encodeState called
-uomkey-local   | Jan 22, 2018 10:54:16 AM sawtooth.uom.intkey.IntegerKeyHandler apply
-uomkey-local   | INFO: Verb: inc Name: LMlmkn value: 9
-uomkey-local   | UOM family name requested
-uomkey-local   | UOM version requested
-uomkey-local   | UOM in apply!!!
-uomkey-local   | UOM decodePayload called
-uomkey-local   | zVtdht
-uomkey-local   | apply verb inc
-uomkey-local   | UOM decodeState called
-uomkey-local   | UOM encodeState called
-uomkey-local   | Jan 22, 2018 10:54:16 AM sawtooth.uom.intkey.IntegerKeyHandler apply
-uomkey-local   | INFO: Verb: inc Name: zVtdht value: 4
-uomkey-local   | UOM family name requested
-uomkey-local   | UOM version requested
-uomkey-local   | UOM in apply!!!
-uomkey-local   | UOM decodePayload called
-uomkey-local   | LMlmkn
-uomkey-local   | apply verb inc
-uomkey-local   | UOM decodeState called
-uomkey-local   | UOM encodeState called
-uomkey-local   | Jan 22, 2018 10:54:16 AM sawtooth.uom.intkey.IntegerKeyHandler apply
-uomkey-local   | INFO: Verb: inc Name: LMlmkn value: 2
-```
-
 ## Python Development
 
 ### Unit Testing
