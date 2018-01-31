@@ -29,25 +29,5 @@ The core of this is a TransactionProcessor (vanilla) and a SettingTransactionHan
 ### Handlers
 UOMHandler will be responsible for logic around UOM changes to units in the UOM family (sawtooth_UOM) relevant to the family version. For the most part, the single entry point of the handler, called by sawtooth, is the "apply" function. It is within this entry point we can test for the intent of the transaction (e.g. PROPOSE, VOTE, etc.).
 
-## Building sawtooth-uom
-
-Assumes that you have cloned the repo to your user directory
-
-### Prerequisites
-* python3
-* pip3
-    * install grpc (`pip3 install grpcio`)
-    * install grpc-tools (`pip3 install grpcio-tools`)
-
-### Build
-```console
-$ cd ~/sawtooth-uom
-$ bin/build_uom
-```
-
-### Docker
-
-### Compose
-
 
 
