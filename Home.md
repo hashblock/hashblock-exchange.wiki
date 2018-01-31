@@ -16,25 +16,21 @@ How I reset my environment to get to version 1.0 of HL/ST.
 2. Go to the root directory of the repo `cd ~\sawtooth-core`
 3. At a minimum do `bin\build_all -l python`
 
-# UOM development
-
-## UOM repo (sawtooth-uom)
+# UOM Python Standard Development and Testing
 
 1. Clone the latest repository
 2. Go to the root directory of the repo `cd ~\sawtooth-uom`
 3. Wait for further instructions
 
 
-```
-## Python Standard Development and Testing
-
-### Unit Testing
+## Unit Testing
 + [Unit test framework](http://docs.python.org/3/library/unittest.html). 
 
 ## Running sawtooth settings tests
 
 ### Run test
 Add an test_tp_settings_override.yaml file with the following content to prevent the test container from exiting.
+
 ```console
 version: "2.1"
 
