@@ -10,62 +10,23 @@ How I reset my environment to get to version 1.0 of HL/ST.
 2. Bring down the latest sawtooth compose file `sawtooth-default.yaml`
 3. Execute compose `docker-compose -f ~/sawtooth.misc/sawtooth-default.yaml up`
 
-## Sawtooth repo development
+## Sawtooth sdk repo (sawtooth-core)
 
 1. Clone the latest repository
 2. Go to the root directory of the repo `cd ~\sawtooth-core`
 3. At a minimum do `bin\build_all -l python`
-4. I am using java so I do a `bin\build_all -l java` as well
 
-# Sawtooth development
+# UOM development
 
-Contrary to previous beliefs, one does not need to develop from within a sawtooth sdk image.
+## UOM repo (sawtooth-uom)
 
-## uomkey example (java, macos)
+1. Clone the latest repository
+2. Go to the root directory of the repo `cd ~\sawtooth-uom`
+3. Wait for further instructions
 
-### Building the uomkey image
-
-```console
-$ cd ~/sawtooth/core/sdk/java
-$ mvn install
-$ cd ~/sawtooth-uom/examples/uom_intkey
-$ mvn package
-$ docker build . -t uomkey
-```
-
-### Incorporating uomkey as part of the sawtooth composition
-
-A sawtooth-uom ready composition is in this repos example directory
-
-### Start the local composition
-
-```console
-
-$ cd ~/sawtooth-uom/examples
-$ docker-compose -f sawtooth-local.yaml up
-
-# You will see this beautiful line in the log being produced
-
-sawtooth-validator-local | [2018-01-22 08:45:38.652 INFO     processor_handlers] registered transaction processor: connection_id=307972120e668399cd386bd106076e5d19f1512b1a7b0232098cd65bc9ba980ef189090455599a1a901cf4980c61c15c33ceae5c4077878e5b89cea9d7fd6cab, family=uomkey, version=1.0, namespaces=['f526a9']
-uomkey-local        | UOM TP Ready for execution. Entering event thread
 
 ```
-
-### Drive transactions (hijacked intkey)
-
-```console
-
-# log into the client image
-
-$ cd ~/sawtooth-uom/examples
-
-$ docker-compose -f sawtooth-local.yaml exec client bash
-
-# Generate and run a transaction batch
-root@a0d42cccf53a:~# intkey create_batch --count 10 --key-count 5
-root@a0d42cccf53a:~# intkey load -f batches.intkey -U http://rest-api:8008
-```
-## Python Development
+## Python Standard Development and Testing
 
 ### Unit Testing
 + [Unit test framework](http://docs.python.org/3/library/unittest.html). 
