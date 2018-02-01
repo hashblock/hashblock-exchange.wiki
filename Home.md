@@ -2,7 +2,7 @@ Overviews, notes, etc. for sawtooth-uom development
 
 # Housekeeping
 
-
+For development please refer to the Develop page on this wiki
 
 ## Unit Testing
 + [Unit test framework](http://docs.python.org/3/library/unittest.html). 
