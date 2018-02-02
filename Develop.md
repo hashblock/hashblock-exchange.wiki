@@ -94,7 +94,13 @@ UNDER CONSTRUCTION:
 
 + [Unit test framework](http://docs.python.org/3/library/unittest.html). 
 
-## Running sawtooth settings tests
+## Running sawtooth-uom tests
+```bash
+cd ~/sawtooth-uom
+docker-compose -f processor/tests/test_tp_uom.yaml up
+```
+
+## Running sawtooth-settings tests
 
 ### Run test
 Add an test_tp_settings_override.yaml file with the following content to prevent the test container from exiting.
