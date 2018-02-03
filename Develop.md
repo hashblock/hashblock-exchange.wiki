@@ -36,7 +36,7 @@ bin/protogen
 
 There are a number of docker composition files in the repo root. These are meant to support the lifecycle of code development to production ready deployments.
 
-The following uses the `docker-dev-compose.yaml` to do a development build of sawtooth-uom. The `uom-tp` image mounts the source code on the host machine and includes the `pudb` debugger. This allows code inspection and problem solving with any changes to the source are save to the host machine.
+The following uses the `docker-dev-compose.yaml` to do a development build of sawtooth-uom. The `uom-tp` image mounts the source code on the host machine and includes the `pudb` debugger and the ptvsd module for debugging with Visual Studio Code. This allows code inspection and problem solving with any changes to the source are save to the host machine.
 
 ```bash
 ;
