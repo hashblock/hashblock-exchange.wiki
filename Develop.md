@@ -1,38 +1,39 @@
+## Prerequisites
+We use docker images for development so the definitions below assume Docker and Docker Compose have been installed.
 
-We use docker images for sawtooth-uom development so the definitions below assume Docker and Docker Compose have been installed.
+### Docker for Windows (D4W) and Windows Subsystem for Linux (WSL)
+WSL and D4w do not agree on the path structure. WSL ads /mnt to a folder path (e.g. /mnt/c) and D4W only understand folders that start with /<drive> e.g. /c. Add the following to your ~/.bashrc file to fix this problem. You do need to provide your password.
 
-## Setup
+```bash
+export DOCKER_HOST='tcp://0.0.0.0:2375'
+export PATH=$PATH:~/bin
 
-The following instructions will get you setup and leverage
-tools included as part of the sawtooth-uom repository.
+# mount /mnt/c to /c if not already done
+if [ ! -d "/c" ] || [ ! "$(ls -A /c)" ]; then
+  echo "Requiring root password to $(tput setaf 6)mount --bind /mnt/c /c$(tput sgr 0)"
+  sudo mkdir -p /c
+  sudo mount --bind /mnt/c /c
+fi
 
-### sawtooth-core repository
+# Change from /mnt/c/... to /c/...
+if [ "$(pwd | cut -c -7)" == "/mnt/c/" ]; then
+  cd "$(pwd | cut -c 5-)"
+fi
 
-The core repo is the source for compiling the SDK. It would seem this
-step may be optional as the sdk pacages are available from Python package
-repositories.
+# Provide docker for bash and docker-compose
+docker() {
+  docker.exe "$@"
+}
+```
+## Build
 
-1. Clone the latest `sawtooth-core` repository
-2. Go to the root directory of the repo `cd ~\sawtooth-core`
-3. At a minimum do `bin\build_all -l python`
+Run the following build command from the root folder. This will build the sawtooth-dev-python image and the sawtooth-units-tp image. The build will also create a container from the sawtooth-dev-python image and run build_python in the container to generate python protobuf files.
 
-### sawtooth-uom
-
-Get the repository, setup dependencies and generate protobuf files
-
-1. Install Docker and Docker Compose
-2. Clone the latest `sawtooth-uom` repository
-3. Change into the repo directory and generate the protobuff files. You may need to install google python protobuff compiler
-4. You may have to run pip3 as sudo.
-
-```bash	
-pip3 install grpcio
-pip3 install grpcio-tools
-cd ~/sawtooth-uom
-bin/protogen
+```bash
+bin/build_all
 ```
 
-## Building the sawtooth-uom transaction processor (uom-tp)
+## Composing and running a sawtooth validator and units transaction processor node
 
 There are a number of docker composition files in the repo root. These are meant to support the lifecycle of code development to production ready deployments.
 
@@ -43,7 +44,7 @@ The following uses the `docker-dev-compose.yaml` to do a development build of sa
 ; To initiate the setup of the uom-tp image and bring up the network
 ;
 
-cd ~/sawtooth-uom
+cd ~/sawtooth-eventchain/docker/compose
 docker-compose -f ./docker-dev-compose.yaml up
 
 ;
@@ -66,14 +67,14 @@ Subsequent executions will not take as long to initialize unless you change the 
 Any of the running components can be shelled into from additional bash shell windows:
 
 ```bash
-; Shell into the running uom-processor and open
-; to /devprj/sawtooth-uom
+; Shell into the running units transaction processor container and open
+; to /project/sawtooth-eventchain
 
 docker exec -it uom-processor bash
-root@2fd6faa664fc:/devprj/sawtooth-uom#
+root@2fd6faa664fc:/project/sawtooth-eventchain#
 
 ; In another bash shell for the uom-shell image, open
-; to /devprj/sawtooth-uom
+; to /project/sawtooth-units
 
 docker exec -it uom-shell bash
 root@0be7c748eae3:/devprj/sawtooth-uom#
@@ -89,3 +90,12 @@ To stop the processing, exit out of any shelled images, return to the compositio
 docker-compose -f ./docker-dev-compose.yaml down
 ```
 
+### sawtooth-core repository
+
+The core repo is the source for compiling the SDK. It would seem this
+step may be optional as the sdk pacages are available from Python package
+repositories.
+
+1. Clone the latest `sawtooth-core` repository
+2. Go to the root directory of the repo `cd ~\sawtooth-core`
+3. At a minimum do `bin\build_all -l python`
