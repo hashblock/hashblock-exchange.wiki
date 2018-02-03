@@ -22,7 +22,8 @@ Get the repository, setup dependencies and generate protobuf files
 
 1. Install Docker and Docker Compose
 2. Clone the latest `sawtooth-uom` repository
-2. Change into the repo directory and generate the protobuff files. You may need to install google python protobuff compiler
+3. Change into the repo directory and generate the protobuff files. You may need to install google python protobuff compiler
+4. You may have to run pip3 as sudo.
 
 ```bash	
 pip3 install grpcio
