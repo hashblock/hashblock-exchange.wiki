@@ -1,6 +1,20 @@
 ## Prerequisites
 We use docker images for development so the definitions below assume Docker and Docker Compose have been installed.
 
+Clone the sawtooth-core repo and clone this repo to the following folders.
+
+```
+repos/sawtooth-core
+repos/sawtooth-eventchain
+```
+
+Build the sawtooth-core python components.
+
+```bash
+cd ~/sawtooth-core
+bin/build_all -l python
+```
+
 ### Docker for Windows (D4W) and Windows Subsystem for Linux (WSL)
 WSL and D4w do not agree on the path structure. WSL ads /mnt to a folder path (e.g. /mnt/c) and D4W only understand folders that start with /<drive> e.g. /c. Add the following to your ~/.bashrc file to fix this problem. You do need to provide your password.
 
@@ -33,19 +47,17 @@ Run the following build command from the root folder. This will build the sawtoo
 bin/build_all
 ```
 
-## Composing and running a sawtooth validator and units transaction processor node
+## Composing and running a sawtooth validator and units transaction processor network
 
-There are a number of docker composition files in the repo root. These are meant to support the lifecycle of code development to production ready deployments.
-
-The following uses the `docker-dev-compose.yaml` to do a development build of sawtooth-uom. The `uom-tp` image mounts the source code on the host machine and includes the `pudb` debugger and the ptvsd module for debugging with Visual Studio Code. This allows code inspection and problem solving with any changes to the source are save to the host machine.
+The following uses the `docker-dev-units.yaml` to compose a network of services for units transaction family development. The `units-tp` image mounts the source code on the host machine and includes the `pudb` debugger. This allows code inspection and problem solving with any changes to the source are save to the host machine.
 
 ```bash
 ;
-; To initiate the setup of the uom-tp image and bring up the network
+; To initiate the setup of the units-tp image and bring up the network
 ;
 
-cd ~/sawtooth-eventchain/docker/compose
-docker-compose -f ./docker-dev-compose.yaml up
+cd ~/sawtooth-eventchain
+docker-compose -f docker/compose/sawtooth-dev-units.yaml up
 
 ;
 ; docker image construction messages ommited
