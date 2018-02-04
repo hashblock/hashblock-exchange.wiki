@@ -38,5 +38,23 @@ Execute the following python statements to start the python debugger. The port n
 
 ```python
 import ptvsd
+ptvsd.enable_attach('secret',5678)
+ptvsd.enable_attach('alphabeta',('0.0.0.0',5678))
+ptvsd.wait_for_attach()
+```
+In VSCode select python and settings and edit the python attach setting.
+
+```
+        {
+            "name": "Python: Attach",
+            "type": "python",
+            "request": "attach",
+            "localRoot": "${workspaceFolder}",
+            "remoteRoot": "/project/sawtooth-eventchain",
+            "port": 5678,
+            "secret": "secret",
+            "host": "localhost"
+        },
 ```
 
+Run the python debugger with the python attach configuration in VSCode. If you get no connection or startup errors then you can connect to the remote debugger. Now run the test on the container and set a breakpoint in the test in VSCode.
