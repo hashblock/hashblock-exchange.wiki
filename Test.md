@@ -1,15 +1,15 @@
-# Testing
+# Test Automation
 
-This describes the approach and design principles for sawtooth-uom testing.
+This describes the approach and design principles for test automation.
 
-## Unit Testing Tools
+## Testing Tools
 
 + [Unit test framework](http://docs.python.org/3/library/unittest.html). 
 + [Unit test automation](https://nose.readthedocs.io/en/latest/).
 
-## Running sawtooth-uom unit tests
+## Running tests
 ```bash
-cd ~/sawtooth-uom
+cd ~/sawtooth-eventchain
 docker-compose -f processor/tests/test_tp_uom.yaml up
 ```
 
