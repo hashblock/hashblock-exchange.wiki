@@ -58,20 +58,6 @@ The following uses the `docker-dev-units.yaml` to compose a network of services 
 
 cd ~/sawtooth-eventchain
 docker-compose -f docker/compose/sawtooth-dev-units.yaml up
-
-;
-; docker image construction messages ommited
-;
-
-; After a few seconds of setting up the containers, the network will be brought up and 
-; the screen will start to display various sawtooth component log messages. Towards 
-; the end of the initial startup messages you will something similar to the following 
-; indicating a succesful setup:
-
-sawtooth-validator-local | [2018-02-01 04:28:20.217 INFO     processor_handlers]
-registered transaction processor: connection_id=ee6cae15e2858c44a3f6de61e14b33ca
-36dc1b437c39b64ff1f97c0b9909671741f67a5aae77081acd8bd080701bf4eb096f6cad0096b533
-bed3442cc8a10147, family=sawtooth_uom, version=1.0, namespaces=['000000']
 ```
 
 Subsequent executions will not take as long to initialize unless you change the sawtooth-uom docker configuration.
