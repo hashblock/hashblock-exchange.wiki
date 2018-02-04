@@ -28,15 +28,15 @@ For example, to bring up a network of services with ports exposes run the follow
 ```bash
 docker-compose -f docker/compose/sawtooth-dev-units.yaml up
 ```
-In a separate bash shell you can shell into a container using the following command.
+In a separate bash shell you can shell into a container and run python using the following command.
 
 ```bash
-docker exec -it units-dev bash
+docker exec -it units-dev bash -c python3
 ```
 
-Execute the following to start the python debugger.
+Execute the following python statements to start the python debugger. The port name needs to be the number of the port that has been exposed on the container that is the target of the previous bash shell.
 
-```bash
-python3
+```python
+import ptvsd
 ```
 
