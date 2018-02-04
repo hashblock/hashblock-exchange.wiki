@@ -1,18 +1,42 @@
 # Debugging Python Code
 
-## Debug with Visual Studio Code on Windows
-Install the following products on your Windows host.
+## Remote debugging with Visual Studio Code on Windows
+Install the following products on your Windows host to [remote debug with VS Code](https://donjayamanne.github.io/pythonVSCodeDocs/docs/debugging_remote-debugging/).
 - Install Docker for Windows (D4W)
 - Enable Windows Subsystem for Linus (WSL).
 - Intall [VSCode](https://code.visualstudio.com/Download)
 - Install [Python](https://www.python.org/downloads/)
 
-The [PTVSD](https://github.com/Microsoft/vscode-python) python module is installed on the debug images. If you need to manually install it then run the followin command.
+The [PTVSD](https://github.com/Microsoft/vscode-python) python module is installed on the -dev- images. If you need to manually install it then run the following command.
 
 ```bash
 pip3 install ptvsd
 ```
-Port 5678 has been exposed on debug images so that VSCode can connect for remote debugging.
+VSCode and PTVSD communicate over ports that need to be exposed by containers. The docker compose files with vscode in the name can be used to expose ports on containers. If you need to expose ports yourself then add the following to a compose file. You can also expose and map ports using docker run command line options.
 
+```bash
+services:
+  units-dev:
+    expose:
+      - 5678
+    ports:
+      - "5678:5678"
+```
 
+For example, to bring up a network of services with ports exposes run the following command. Executing 'docker ps' or 'docker inspect <name>' will display the exposed ports.
+
+```bash
+docker-compose -f docker/compose/sawtooth-dev-units.yaml up
+```
+In a separate bash shell you can shell into a container using the following command.
+
+```bash
+docker exec -it units-dev bash
+```
+
+Execute the following to start the python debugger.
+
+```bash
+python3
+```
 
