@@ -1,19 +1,19 @@
-# Test Automation
-
-This describes the approach and design principles for test automation.
-
-## Testing Tools
+# Testing Tools
 
 + [Unit test framework](http://docs.python.org/3/library/unittest.html). 
 + [Unit test automation](https://nose.readthedocs.io/en/latest/).
 
+# Test Automation
+
+This describes the approach and design principles for test automation.
+
 ## Running tests
 ```bash
 cd ~/sawtooth-eventchain
-docker-compose -f processor/tests/test_tp_uom.yaml up
+bin/run_tests
 ```
 
-## Running sawtooth-settings unit tests (deprecated)
+# Debugging Tests
 
 ### Run test
 Add an test_tp_settings_override.yaml file with the following content to prevent the test container from exiting.
