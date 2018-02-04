@@ -1,7 +1,7 @@
 ## Challenges
 Oh yeah...
 
-# sawtooth-settings as inspiration
+# Units Transaction Family
 
 The sawtooth Settings transaction processor supports the proposing and voting processing of changes to a block's settings. (i.e. the settings are name:value pairs for example: `sawtooth.config.authorization_type = 'ballot'`).
 
