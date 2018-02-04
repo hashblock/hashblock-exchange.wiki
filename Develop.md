@@ -1,11 +1,11 @@
 ## Prerequisites
 We use docker images for development so the definitions below assume Docker and Docker Compose have been installed.
 
-Clone the sawtooth-core repo and clone this repo to the following folders.
+Clone the sawtooth-core and sawtooth-eventchain repos:
 
-```
-repos/sawtooth-core
-repos/sawtooth-eventchain
+```bash
+$ git clone https://github.com/hyperledger/sawtooth-core.git
+$ git clone https://github.com/hashblock/sawtooth-eventchain.git
 ```
 
 Build the sawtooth-core python components.
@@ -54,9 +54,18 @@ alias diclean='docker images -a | grep '\'' [months|days|weeks]* ago'\'' | awk  
 alias dclean='docker ps -a | grep -v '\''CONTAINER\|_config\|_data\|_run'\'' | cut -c-12 | xargs docker rm'
 ```
 
+## hashblock's docker-compose file naming guid
+
+All docker-compose files are in `docker/compose`
+
+YAML File  | Lifecycle | Unit | Resource | Events | Family | Shell
+-----|----|----|---|----------------------------------------------
+hashblock-dev-units|development|y|-|-|-|y
+
+
 ## Composing and running a sawtooth validator and units transaction processor network
 
-The following uses the `docker-dev-units.yaml` to compose a network of services for units transaction family development. The `units-tp` image mounts the source code on the host machine and includes the `pudb` debugger. This allows code inspection and problem solving with any changes to the source are save to the host machine.
+The following uses the `hashblock-dev-units.yaml` to compose a network of services for units transaction family development. The `units-tp` image mounts the source code on the host machine and includes the `pudb` debugger. This allows code inspection and problem solving with any changes to the source are save to the host machine.
 
 ```bash
 ;
@@ -64,35 +73,25 @@ The following uses the `docker-dev-units.yaml` to compose a network of services 
 ;
 
 cd ~/sawtooth-eventchain
-docker-compose -f docker/compose/sawtooth-dev-units.yaml up
+docker-compose -f docker/compose/hashblock-dev-units.yaml up
 ```
 
-Subsequent executions will not take as long to initialize unless you change the sawtooth-uom docker configuration.
+Subsequent executions will not take as long to initialize unless you change the underlying docker files.
 
 Any of the running components can be shelled into from additional bash shell windows:
 
 ```bash
-; Shell into the running units transaction processor container and open
-; to /project/sawtooth-eventchain
-
-docker exec -it uom-processor bash
-root@2fd6faa664fc:/project/sawtooth-eventchain#
-
-; In another bash shell for the uom-shell image, open
-; to /project/sawtooth-units
-
-docker exec -it uom-shell bash
-root@0be7c748eae3:/devprj/sawtooth-uom#
-
+docker exec -it *component name* bash
+root@2fd6faa664fc:/path#
 ```
 
-To stop the processing, exit out of any shelled images, return to the composition window and type Ctrl+C in the shell you started it from. When the shutdown completes clean up the docker-compose artifacts
+To stop the processing, exit out of any shelled images, return to the composition terminal window and type Ctrl+C. When the shutdown completes clean up the docker-compose artifacts
 
 ```bash
 ; To stop the processing type Ctrl+C in the shell you started it from. 
 ; When the shutdown completes clean up the docker-compose artifacts
 
-docker-compose -f ./docker-dev-compose.yaml down
+docker-compose -f docker/compose/hashblock-dev-units.yaml up
 ```
 
 ### sawtooth-core repository
