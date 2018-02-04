@@ -47,6 +47,13 @@ Run the following build command from the root folder. This will build the sawtoo
 bin/build_all
 ```
 
+You many need to clean your docker containers and images to build all. Add the following to your ~/.bash_aliases file and then run the dcclean and the diclean commands aliases.
+
+```
+alias diclean='docker images -a | grep '\'' [months|days|weeks]* ago'\'' | awk  '\''{print $3}'\'' | xargs docker rmi -f'
+alias dclean='docker ps -a | grep -v '\''CONTAINER\|_config\|_data\|_run'\'' | cut -c-12 | xargs docker rm'
+```
+
 ## Composing and running a sawtooth validator and units transaction processor network
 
 The following uses the `docker-dev-units.yaml` to compose a network of services for units transaction family development. The `units-tp` image mounts the source code on the host machine and includes the `pudb` debugger. This allows code inspection and problem solving with any changes to the source are save to the host machine.
