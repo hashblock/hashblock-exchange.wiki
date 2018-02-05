@@ -56,12 +56,15 @@ alias dclean='docker ps -a | grep -v '\''CONTAINER\|_config\|_data\|_run'\'' | c
 
 ## hashblock's docker-compose file naming guid
 
-All docker-compose files are in `docker/compose`
+All mainstream docker-compose files are in `docker/compose`
 
-YAML File  | Lifecycle | Unit | Resource | Events | Family | Shell
------|----|----|---|----------------------------------------------
-hashblock-dev-units|development|y|-|-|-|y
+We use a 3 part name convention for naming the compose files:
 
+`prefix-lifecycle-context`
+
+1. prefix = hashblock
+2. lifecycle = one of #{dev,int,dbg}
+3. context = one of #{units}
 
 ## Composing and running a sawtooth validator and units transaction processor network
 

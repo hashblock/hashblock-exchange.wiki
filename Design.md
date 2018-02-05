@@ -3,23 +3,24 @@ Oh yeah...
 
 # Units Transaction Family
 
-The sawtooth Settings transaction processor supports the proposing and voting processing of changes to a block's settings. (i.e. the settings are name:value pairs for example: `sawtooth.config.authorization_type = 'ballot'`).
+The hashblock Units transaction processor supports the proposing and voting processing of changes to a block's units of measure. For example: 
+`hashblock.currency.name = 'USD'`).
 
 ## Protobuffs
 
 Protobuffs (protocol buffers) declares messages (verb) and their content layout (properties) to support serializing, de-serializing and inspection of payloads. There is a compiler which converts the file into language specific code as functions for working with the message payloads.
 
-The supporting verbs are focused on actions handled by the Settings Transaction Processor (TP). For example, to handle the verb PROPOSE, protobuff declares:
+The supporting verbs are focused on actions handled by the Units Transaction Processor (TP). For example, to handle the verb PROPOSE, protobuff declares:
 ```python
-// UOM Proposal
+// Unit Proposal
 //
 // This message proposes a change in a setting value.
-message UOMProposal {
-    // The setting key.  E.g. sawtooth.config.authorization_type
+message UnitProposal {
+    // The code key.  E.g. hashblock.currency.name
     // is the first element in the payload of type string
-    string setting = 1;
+    string code = 1;
 
-    // The setting value. E.g. 'ballot'
+    // The setting value. E.g. 'USD'
     string value = 2;
 
     // allow duplicate proposals with different hashes
@@ -27,6 +28,6 @@ message UOMProposal {
     string nonce = 3;
 } 
 ```
-_**Axiom: We will provide protobuff for sawtooth-uom.**_
+
 
  
