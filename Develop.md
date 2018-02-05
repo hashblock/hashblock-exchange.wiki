@@ -58,7 +58,7 @@ alias dclean='docker ps -a | grep -v '\''CONTAINER\|_config\|_data\|_run'\'' | c
 
 All mainstream docker-compose files are in `docker/compose`
 
-We use a 3 part name convention for naming the compose files:
+We use a 3 part convention, where parts are separated by `-`, for naming the compose files:
 
 `prefix-lifecycle-context`
 
@@ -84,7 +84,7 @@ Subsequent executions will not take as long to initialize unless you change the 
 Any of the running components can be shelled into from additional bash shell windows:
 
 ```bash
-docker exec -it *component name* bash
+docker exec -it [component name here] bash
 root@2fd6faa664fc:/path#
 ```
 
