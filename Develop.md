@@ -94,15 +94,5 @@ To stop the processing, exit out of any shelled images, return to the compositio
 ; To stop the processing type Ctrl+C in the shell you started it from. 
 ; When the shutdown completes clean up the docker-compose artifacts
 
-docker-compose -f docker/compose/hashblock-dev-units.yaml up
+docker-compose -f docker/compose/hashblock-dev-units.yaml down
 ```
-
-### sawtooth-core repository
-
-The core repo is the source for compiling the SDK. It would seem this
-step may be optional as the sdk pacages are available from Python package
-repositories.
-
-1. Clone the latest `sawtooth-core` repository
-2. Go to the root directory of the repo `cd ~\sawtooth-core`
-3. At a minimum do `bin\build_all -l python`
