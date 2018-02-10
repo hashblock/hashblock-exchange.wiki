@@ -18,7 +18,8 @@ sawtooth keygen alpha
 Create a proposal using the following command.
 ```
 bin/unitsset proposal create \
-  -k ./keys/alpha.priv \
+  --key ./keys/alpha.priv \
+  --url http://rest-api:8008
   sawtooth.uom.vote.proposals='[{"code": "meter"}]'
 ```
 Getting the following exception.
