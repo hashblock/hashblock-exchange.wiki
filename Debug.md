@@ -38,8 +38,7 @@ Execute the following python statements to start the python debugger. The port n
 
 ```python
 import ptvsd
-ptvsd.enable_attach('secret',5678)
-ptvsd.enable_attach('alphabeta',('0.0.0.0',5678))
+ptvsd.enable_attach('secret',('0.0.0.0',5678))
 ptvsd.wait_for_attach()
 ```
 In VSCode select python and settings and edit the python attach setting.
