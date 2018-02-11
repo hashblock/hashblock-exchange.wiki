@@ -3,7 +3,7 @@ If you do not have a running blockchain network then start the network with the 
 ```bash
 docker-compose -f docker/compose/hashblock-local.yaml up
 ```
-Currently the units propsal authorization transaction is added to the genesis block when the validator is started. Shell into the validator container to use the generated key that is authorized to propose.
+Currently the units propsal authorization transaction is added to the genesis block when the validator is started. The approval threshold is set to 1. Shell into the validator container to use the generated key that is authorized to propose.
 ```bash
 docker exec -it <name of validator container> bash
 ```
