@@ -1,4 +1,4 @@
-# List units commited to the blockchain
+# Propose and vote on units of measure referenced by quantities that characterize events in the event chain
 If you do not have a running blockchain network then start the network with the following command.
 ```bash
 docker-compose -f docker/compose/hashblock-local.yaml up
