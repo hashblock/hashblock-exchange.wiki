@@ -16,7 +16,7 @@ VSCode and PTVSD communicate over ports that need to be exposed by containers. T
 
 ```bash
 services:
-  units-dev:
+  shell:
     expose:
       - 5678
     ports:
@@ -26,12 +26,12 @@ services:
 For example, to bring up a network of services with ports exposes run the following command. Executing 'docker ps' or 'docker inspect <name>' will display the exposed ports.
 
 ```bash
-docker-compose -f docker/compose/sawtooth-dev-units.yaml up
+docker-compose -f docker/compose/hashblock-local.yaml up
 ```
 In a separate bash shell you can shell into a container and run python using the following command.
 
 ```bash
-docker exec -it units-dev bash -c python3
+docker exec -it <container name> bash -c python3
 ```
 
 Execute the following python statements to start the python debugger. The port name needs to be the number of the port that has been exposed on the container that is the target of the previous bash shell.
@@ -41,6 +41,14 @@ import ptvsd
 ptvsd.enable_attach('secret',('0.0.0.0',5678))
 ptvsd.wait_for_attach()
 ```
+
+If PIP is not installed on the container then run the following commands to install PIP and ptvsd.
+
+```bash
+python3 /sdk/python/get-pip.py
+pip install ptvsd
+```
+
 In VSCode select python and settings and edit the python attach setting.
 
 ```
@@ -57,3 +65,4 @@ In VSCode select python and settings and edit the python attach setting.
 ```
 
 Run the python debugger with the python attach configuration in VSCode. If you get no connection or startup errors then you can connect to the remote debugger. Now run the test on the container and set a breakpoint in the test in VSCode.
+
