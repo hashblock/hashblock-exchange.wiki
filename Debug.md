@@ -7,10 +7,10 @@ Install the following products on your Windows host to [remote debug with VS Cod
 - Intall [VSCode](https://code.visualstudio.com/Download)
 - Install [Python](https://www.python.org/downloads/)
 
-The [PTVSD](https://github.com/Microsoft/vscode-python) python module is installed on the -dev- images. If you need to manually install it then run the following command.
+The [PTVSD](https://github.com/Microsoft/vscode-python) python module is installed on the -dev- images. If you need to manually install it then run the following command. vtvsd hangs on the ptvsd.wait_for_attach() statement if you use ptvsd versions later than 3.0.0.0
 
 ```bash
-pip3 install ptvsd
+pip3 install ptvsd==3.0.0.0
 ```
 VSCode and PTVSD communicate over ports that need to be exposed by containers. The docker compose files with vscode in the name can be used to expose ports on containers. If you need to expose ports yourself then add the following to a compose file. You can also expose and map ports using docker run command line options.
 
