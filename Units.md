@@ -27,5 +27,17 @@ Run the following commands to list the units transactions.
 bin/hashblock units list
 ```
 
+Run the following command to list the units that can be voted on.
+```bash
+bin/unitsset proposal list
+```
+Get the proposal ID from the list. Then run the following command to vote.
+```bash
+bin/unitsset proposal vote <proposal-id>  accept -k /root/.sawtooth/keys/your_key.priv
+```
+Then run the following command to see the accepted unit.
+```bash
+bin/hashblock units list
+```
 
 
