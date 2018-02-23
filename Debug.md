@@ -45,7 +45,7 @@ ptvsd.wait_for_attach()
 If PIP is not installed on the container then run the following commands to install PIP and ptvsd.
 
 ```bash
-python3 /sdk/python/get-pip.py
+python3 ./sdk/python/get-pip.py
 pip install ptvsd
 ```
 
