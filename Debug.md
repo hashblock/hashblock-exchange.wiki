@@ -46,7 +46,7 @@ If PIP is not installed on the container then run the following commands to inst
 
 ```bash
 python3 ./sdk/python/get-pip.py
-pip install ptvsd
+pip3 install ptvsd==3.0.0.0
 ```
 
 In VSCode select python and settings and edit the python attach setting.
