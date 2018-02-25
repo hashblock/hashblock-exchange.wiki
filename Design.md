@@ -7,7 +7,7 @@ Oh yeah...
 
 ### Conceptual Model
 
-
+![](https://github.com/hashblock/sawtooth-eventchain/blob/master/images/hashblock_events.png)
 
 ### Protobuffs
 
