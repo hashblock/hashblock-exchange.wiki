@@ -1,0 +1,25 @@
+# Unmatched Transaction Quantities (UTXQ)
+
+The UTXQ is used to validate and match quantities that characterize initiating and reciprocating resource and trading partners exchange products for cash. Similar to UTXO (unspent transaction output) the UTXQ distributed application validates that UTXQ's balance and that there is no double matching.
+
+Start the hashblock network in one shell.
+docker-compose -f docker/compose/hashblock-local.yaml up
+
+Bash into the shell container in another shell.
+docker exec -it hashblock-shell bash
+
+Post initiating events. Value units are after the values and resource units are in parenthesis.
+initiate 5.bags{peanuts}
+initiate 10.bales{hay}
+
+List initiating events.
+eventsset event list
+
+Post reciprocating events using hte transaction addresses listed in the previous step.
+reciprocate <address> '$10{usd}' @ '$2{usd}' for 1.bag{peanuts}
+reciprocate <address> '$10{usd}' @ '$2{usd}' for 1.bale{hay}
+
+If the values, value units, and resource units do not balance the transaction will not be committed to the blockchain.
+
+List reciprocating events.
+hashblock events list
