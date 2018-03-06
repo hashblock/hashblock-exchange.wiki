@@ -31,3 +31,8 @@ List reciprocating events.
 ```bash
 hashblock events list
 ```
+Example output showing balancing equation.
+```bash
+ca2fee071a5ec81c8d118aa5a20cd760a5366d2e1648f018fb7a9bf968622ff4f92c11
+        (5.bags{peanuts} * $2{usd}) / 1.bag{peanuts} = $10{usd}
+```
