@@ -1,5 +1,3 @@
-# Unmatched Transaction Quantities (UTXQ)
-
 The UTXQ is used to validate and match quantities that characterize initiating and reciprocating resource and trading partners exchange products for cash. Similar to UTXO (unspent transaction output) the UTXQ distributed application validates that UTXQ's balance and that there is no double matching.
 
 Start the hashblock network in one shell.
