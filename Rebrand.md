@@ -8,7 +8,10 @@
 ### Rename hashblock-events family
 * Rename 'initiate' to UTXQ and 'reciprocate' MTXQ
 * Rename hashblock-events to hashblock-exchange
+
 UTXQ - Ask, Offer, Commitment and Give
+
 MTXQ - Tell, Accept, Obligation and Take
+
 Arthur - CONSIDERATION?
 
