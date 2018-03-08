@@ -7,6 +7,6 @@
 * [Development](https://github.com/hashblock/sawtooth-eventchain/wiki/Develop)
   1. [Testing](https://github.com/hashblock/sawtooth-eventchain/wiki/Test)
   2. [Debugging](https://github.com/hashblock/sawtooth-eventchain/wiki/Debug)
-* [Rebrand](https://github.com/hashblock/sawtooth-eventchain/wiki/Rebrand-(#23))
+* [Rebrand](https://github.com/hashblock/sawtooth-eventchain/wiki/Rebrand)
 
  
