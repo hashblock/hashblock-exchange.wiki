@@ -9,7 +9,7 @@ Understanding the  operational model starts with a description of the `hashblock
 Measurement is a process that uses numbers to describe some physical quantity based on what we can observe. This is done to be able to compare them to each other. We can measure how big things are, how warm they are, how heavy they are, and lots of other features as well. *Units of Measurement* provide standards for comparisons, so that the numbers from measurements refer to the same thing.
 
 ### Units behavior
-The units family represents and manages units-of-measure in the distributed ledger and supports changes through a consensus model.
+The units family represents and manages units of measurement in the distributed ledger and supports changes through a consensus model.
 
 Units are defined as a triple: N/V/H where:
 * N = Name of unit
