@@ -5,3 +5,4 @@
 * Directories/Folders
 * Class and function names
 ### Minimize dependency on sawtooth-core repository
+### Rename hashblock family from 'events' to 'utxq'

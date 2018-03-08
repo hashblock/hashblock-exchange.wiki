@@ -3,10 +3,12 @@ The #B distributed sawtooth transaction families provides:
 * Units family (hashblock-units) - Registry of Units of Measure (UOM) for on-chain validation
 * UTXQ family (hashblock-utxq) - Balance verification and matching of on-chain exchanges of economic resources between two partner transactions and the prevention of double-matching in a transaction block. 
 
-## Unit Reference model
-At this stage of development, the sawtooth/family/settings transaction processor is based on managing voting and consensus agreement of changes to individual "settings" and forms a reasonable model for applying this framework for Units.
+Understanding the  operational model starts with a description of the `hashblock-units` family capabilities.
 
-## Units behavior
+## Unit
+Measurement is a process that uses numbers to describe some physical quantity based on what we can observe. This is done to be able to compare them to each other. We can measure how big things are, how warm they are, how heavy they are, and lots of other features as well. *Units of Measurement* provide standards for comparisons, so that the numbers from measurements refer to the same thing.
+
+### Units behavior
 The units family represents and manages units-of-measure in the distributed ledger and supports changes through a consensus model.
 
 Units are defined as a triple: N/V/H where:
@@ -14,10 +16,13 @@ Units are defined as a triple: N/V/H where:
 * V = Value of unit
 * H = Hash? (Unique, what is the hash of the transaction against the unit?)
 
-## Units Family Registrations
+### Unit development reference model
+At this stage of development, the sawtooth/family/settings transaction processor is based on managing voting and consensus agreement of changes to individual "settings" and forms a reasonable model for applying this framework for Units.
+
+### Units Family Registrations
 The validator (or validator network) needs to be aware of the transaction family. When a transaction processor (TP) starts up, it contacts/binds itself to the validator and achieves registration.
 
-## Unit Transactions
+### Unit Transactions
 Supported transactions are noted above. A transaction is considered a _**"proposal to change on-chain UOM"**_ and for each proposal voting will occur to determine whether to accept the proposal (CRU) or not. 
 
 
