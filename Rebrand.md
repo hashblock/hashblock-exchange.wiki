@@ -15,3 +15,8 @@ MTXQ - Tell, Accept, Obligation and Take
 
 Arthur - CONSIDERATION?
 
+### Change `eventsset` to `txq`
+In addition (will be added to issues):
+
+`txn [ask | tell | offer | accept | commitment | obligation | give | take] [list | <transaction>]`
+
