@@ -1,4 +1,20 @@
-The UTXQ is used to validate and match quantities that characterize initiating and reciprocating resource and trading partners exchange products for cash. Similar to UTXO (unspent transaction output) the UTXQ distributed application validates that UTXQ's balance and that there is no double matching.
+
+The hashblock-match transaction model consists of two verb sets:
+* UTXQ verb sets describe unmatched initiating transaction
+* MTXQ verb sets describe matched reciprocating transactions
+
+The intent is that for every UTXQ there is a reciprocating MTXQ.
+
+These are used together to validate and match quantities that characterize initiating and reciprocating resource and trading partners exchange products for cash. Similar to UTXO/STXO (unspent transaction output and spent transaction output) the hashblock-exchange distributed application validates that UTXQ's transactions balance and that there is no double matching.
+
+The following describe the two verb sets
+
+UTXQ | MTXQ
+-----|-----
+ask  | tell
+offer | accept
+commitment | obligation
+give | take
 
 Start the hashblock network in one shell.
 ```bash
