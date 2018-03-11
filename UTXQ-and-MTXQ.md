@@ -42,6 +42,8 @@ txq tell -a <address> -x '$10{usd}' @ '$2{usd}' for 1.bale{hay}
 ```
 If the values, value units, and resource units do not balance the transaction will not be committed to the blockchain.
 
+_**The following is not usable and we should be deleting the rubble from the cli**_
+
 List reciprocating events.
 ```bash
 hashblock events list
