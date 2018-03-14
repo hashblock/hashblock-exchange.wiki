@@ -1,6 +1,7 @@
 # Overview
 The #B distributed sawtooth transaction families provides: 
-* Units family (hashblock-units) - Registry of Units of Measure (UOM) for on-chain validation
+* Unit family (hashblock-units) - Registry of Units of Measure (UOM) for on-chain validation
+* Resource family (hashblock-resource) - Registry of Resources for on-chain validation
 * UTXQ family (hashblock-utxq) - Balance verification and matching of on-chain exchanges of economic resources between two partner transactions and the prevention of double-matching in a transaction block. 
 
 Understanding the  operational model starts with a description of the `hashblock-units` family capabilities.
@@ -25,9 +26,20 @@ The validator (or validator network) needs to be aware of the transaction family
 ### Unit Transactions
 Supported transactions are noted above. A transaction is considered a _**"proposal to change on-chain UOM"**_ and for each proposal voting will occur to determine whether to accept the proposal (CRU) or not. 
 
-
 ### Unit Handlers
 UOMHandler will be responsible for logic around UOM changes to units in the UOM family (sawtooth_UOM) relevant to the family version. For the most part, the single entry point of the handler, called by sawtooth, is the "apply" function. It is within this entry point we can test for the intent of the transaction (e.g. PROPOSE, VOTE, etc.).
 
+## Resource
+A source of supply, support, or aid, especially one that can be readily drawn upon when needed.
 
+### Resource behavior
+The resource family represents and manages resources in the distributed ledger and supports changes through a consensus model.
+
+Resource are defined as: N/H/SN where:
+* N = Name of Resource
+* H = Hash (Prime number?)
+* SN = Optional Serial Number (optional)
+
+### Resource Handler (Transaction Processor)
+The resource-TP will be responsible for logic around Resource changes to a resource units in the Resource family relevant to the family version. For the most part, the single entry point of the handler, called by the sawtooth validator, is the "apply" function. It is within this entry point we can test for the intent of the transaction (e.g. PROPOSE, VOTE, etc.).
 
