@@ -20,7 +20,7 @@ Create a proposal using the following command.
 ```
 bin/unitsset proposal create \
   -k /root/.sawtooth/keys/your_key.priv \
-  sawtooth.uom.vote.proposals.unity='[{"code": "unity"}, {"value": "1"}]'
+  hashblock.units.vote.proposals.unity='[{"code": "unity"}, {"value": "1"}]'
 ```
 Run the following commands to list the units transactions.
 ```bash
