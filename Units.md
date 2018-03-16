@@ -19,7 +19,7 @@ bin/hashblock -h
 Create a proposal using the following command.
 ```
 bin/unitsset proposal create \
-  -k /root/.sawtooth/keys/your_key.priv \
+  -k /root/.sawtooth/keys/my_key.priv \
   hashblock.units.vote.proposals.unity='[{"code": "unity"}, {"value": "1"}]'
 ```
 Run the following commands to list the units transactions.
