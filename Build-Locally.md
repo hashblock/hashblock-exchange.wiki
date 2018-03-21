@@ -56,6 +56,7 @@ fi
 docker() {
   docker.exe "$@"
 }
+```
 
 ## Run Locally
 
