@@ -9,7 +9,7 @@
   1. [Building Locally](https://github.com/hashblock/hashblock-exchange/wiki/Build-Locally)
   2. [Testing](https://github.com/hashblock/sawtooth-eventchain/wiki/Test)
   3. [Debugging](https://github.com/hashblock/sawtooth-eventchain/wiki/Debug)
-  4. [Creating/Push distro]()
+  4. [Creating/Push distro](https://github.com/hashblock/hashblock-exchange/wiki/Create-and-Push-Hashblock-Distro)
 * [Rebrand](https://github.com/hashblock/sawtooth-eventchain/wiki/Rebrand)
 
  
