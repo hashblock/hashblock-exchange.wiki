@@ -6,8 +6,10 @@
   4. [UTXQ and MTXQ](https://github.com/hashblock/sawtooth-eventchain/wiki/UTXQ-and-MTXQ)
   5. [Event Subscription]()
 * [Development](https://github.com/hashblock/sawtooth-eventchain/wiki/Develop)
-  1. [Testing](https://github.com/hashblock/sawtooth-eventchain/wiki/Test)
-  2. [Debugging](https://github.com/hashblock/sawtooth-eventchain/wiki/Debug)
+  1. [Building locally]()
+  2. [Testing](https://github.com/hashblock/sawtooth-eventchain/wiki/Test)
+  3. [Debugging](https://github.com/hashblock/sawtooth-eventchain/wiki/Debug)
+  4. [Creating/Push distro]()
 * [Rebrand](https://github.com/hashblock/sawtooth-eventchain/wiki/Rebrand)
 
  
