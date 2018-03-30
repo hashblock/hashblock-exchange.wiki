@@ -5,12 +5,11 @@
   3. [Resource](https://github.com/hashblock/sawtooth-eventchain/wiki/Resource)
   4. [UTXQ and MTXQ](https://github.com/hashblock/sawtooth-eventchain/wiki/UTXQ-and-MTXQ)
   5. [Event Subscription]()
-  6. [Test Net]()
+  6. [Test Net](https://github.com/hashblock/hashblock-exchange/wiki/Build-Production)
 * [Development](https://github.com/hashblock/sawtooth-eventchain/wiki/Develop)
   1. [Building Locally](https://github.com/hashblock/hashblock-exchange/wiki/Build-Locally)
   2. [Testing](https://github.com/hashblock/sawtooth-eventchain/wiki/Test)
   3. [Debugging](https://github.com/hashblock/sawtooth-eventchain/wiki/Debug)
-  4. [Creating/Push distro](https://github.com/hashblock/hashblock-exchange/wiki/Create-and-Push-Hashblock-Distro)
+  4. [Production Distribution](https://github.com/hashblock/hashblock-exchange/wiki/Build-Production)
 * [Rebrand](https://github.com/hashblock/sawtooth-eventchain/wiki/Rebrand)
 
- 
