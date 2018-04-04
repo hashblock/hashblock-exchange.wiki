@@ -1,8 +1,8 @@
 # Overview
-The #B distributed sawtooth transaction families provides: 
+The #B distributed sawtooth transaction families provides:
 * Unit family (hashblock-units) - Registry of Units of Measure (UOM) for on-chain validation
 * Resource family (hashblock-resource) - Registry of Resources for on-chain validation
-* UTXQ family (hashblock-utxq) - Balance verification and matching of on-chain exchanges of economic resources between two partner transactions and the prevention of double-matching in a transaction block. 
+* UTXQ family (hashblock-utxq) - Balance verification and matching of on-chain exchanges of economic resources between two partner transactions and the prevention of double-matching in a transaction block.
 
 Understanding the  operational model starts with a description of the `hashblock-units` family capabilities.
 
@@ -12,22 +12,38 @@ Measurement is a process that uses numbers to describe some physical quantity ba
 ### Units behavior
 The units family represents and manages units of measurement in the distributed ledger and supports changes through a consensus model.
 
-Units are defined as a triple: N/V/H where:
+Units are defined as a triple: SU/N/V where:
+* SU = System of measure
 * N = Name of unit
 * V = Value of unit
-* H = Hash? (Unique, what is the hash of the transaction against the unit?)
 
-### Unit development reference model
-At this stage of development, the sawtooth/family/settings transaction processor is based on managing voting and consensus agreement of changes to individual "settings" and forms a reasonable model for applying this framework for Units.
+### On chain Units
+Currently, a unit is accepted on the chain after an initial proposal is voted on. When consensus is reached the unit itself is established. The *address* for an accepted unit is created from hashing multiple segments and joining to form a merkle tree valid node:
 
-### Units Family Registrations
-The validator (or validator network) needs to be aware of the transaction family. When a transaction processor (TP) starts up, it contacts/binds itself to the validator and achieves registration.
+Segment | Value | Bytes | Notes
+--------|-------| ----- | -----
+1 | 'hashblock' | 0-2 |
+2 | 'unit' | 3-5 |
+3 | 'SU' | 6-8 | E.g. 'imperial', 'metric', etc. Can be user defined
+4 | 'unit of measure' | 9-34 | User defined
+
+For example: 'hashblock.unit.imperial.foot'
+
+### Unit Transaction Family Registration
+The validator (or validator network) needs to be aware of the transaction family. When the  transaction processor (TP) starts up, it registers itself to the validator. In order to support a fault tolerant and distributed implementation the TP is registered on each applicable validator in the network.
 
 ### Unit Transactions
-Supported transactions are noted above. A transaction is considered a _**"proposal to change on-chain UOM"**_ and for each proposal voting will occur to determine whether to accept the proposal (CRU) or not. 
+Supported unit transactions include:
+* Setting authorizations list
+* Setting voting thresholds
+* Unit proposals
+* Proposal voting
+
+### Unit genesis block
+The unit authorizations and voting threshold are established in the genesis block for the hashblock system. This is only applied at first time initialization of the system.
 
 ### Unit Handlers
-UOMHandler will be responsible for logic around UOM changes to units in the UOM family (sawtooth_UOM) relevant to the family version. For the most part, the single entry point of the handler, called by sawtooth, is the "apply" function. It is within this entry point we can test for the intent of the transaction (e.g. PROPOSE, VOTE, etc.).
+Processing of all unit transactions are encapsulated in the unit family processor handler.
 
 ## Resource
 A source of supply, support, or aid, especially one that can be readily drawn upon when needed.
@@ -40,6 +56,17 @@ Resource are defined as: N/H/SN where:
 * H = Hash (Prime number?)
 * SN = Optional Serial Number (optional)
 
-### Resource Handler (Transaction Processor)
-The resource-TP will be responsible for logic around Resource changes to a resource units in the Resource family relevant to the family version. For the most part, the single entry point of the handler, called by the sawtooth validator, is the "apply" function. It is within this entry point we can test for the intent of the transaction (e.g. PROPOSE, VOTE, etc.).
+### On chain Resources
+Currently, a resource is accepted on the chain after an initial proposal is voted on. When consensus is reached the resource itself is established. The *address* for an accepted resource is created from hashing multiple segments and joining to form a merkle tree valid node:
 
+Segment | Value | Bytes | Notes
+--------|-------| ----- | -----
+1 | 'hashblock' | 0-2 |
+2 | 'resource' | 3-5 |
+3 | 'SU' | 6-8 | E.g. 'imperial', 'metric', etc. Can be user defined
+4 | 'resource' | 9-34 | User defined
+
+For example: 'hashblock.resource.imperial.peanuts'
+
+### Resource Family Registration
+Same as [Unit](#unit-transaction-family-registration)
