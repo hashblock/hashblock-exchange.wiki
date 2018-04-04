@@ -4,7 +4,7 @@ The #B distributed sawtooth transaction families provides:
 * Resource family (hashblock-resource) - Registry of Resources for on-chain reference data.
 * Match family (hashblock-match) - Balance verification and matching of on-chain exchanges of economic resources between two partner transactions and the prevention of double-matching in a transaction block.
 
-Unit, resource and match constructs are addressed on the chain using a standard addressing scheme which can be see in [Addressing Scheme](https://github.com/hashblock/hashblock-exchange/wiki/Addressing-Scheme)
+Unit, resource and match constructs are read/written to on the chain using a standard addressing scheme described [Here](https://github.com/hashblock/hashblock-exchange/wiki/Addressing-Scheme)
 
 Understanding the operational model starts with a description of the `hashblock-unit` family capabilities.
 
