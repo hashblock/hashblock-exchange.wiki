@@ -10,8 +10,8 @@
   3. [Debugging](https://github.com/hashblock/hashblock-exchange/wiki/Debug)
   4. [Production Distribution](https://github.com/hashblock/hashblock-exchange/wiki/Build-Production)
 * [Execution](https://github.com/hashblock/hashblock-exchange/wiki/Execution)
-  1. [Unit](https://github.com/hashblock/hashblock-exchange/wiki/Units)
-  2. [Resource](https://github.com/hashblock/hashblock-exchange/wiki/Resource)
-  3. [UTXQ and MTXQ](https://github.com/hashblock/hashblock-exchange/wiki/UTXQ-and-MTXQ)
+  1. [Setting](https://github.com/hashblock/hashblock-exchange/wiki/Setting)
+  2. [Asset](https://github.com/hashblock/hashblock-exchange/wiki/Asset)
+  3. [Match](https://github.com/hashblock/hashblock-exchange/wiki/Match)
 * [Rebrand](https://github.com/hashblock/hashblock-exchange/wiki/Rebrand)
 
