@@ -35,3 +35,15 @@ When asset units are accepted via a voting consortium they are extracted from th
 hashblock | asset | unit | 'system' | 'key' |
 hashblock | asset | resource | 'system' | 'key' |
 
+## Match
+Initiating (UTXQ) and reciprocating (MTXQ) exchanges are individually represented on the block.
+
+ (0-2) | (3-5) | (6-8) | (9-11) | (12-34)
+----------|-------|--------|----------|----------|
+hashblock | match | utxq | _utxq verb_ | generated unique id |
+hashblock | match | mtxq | _mtxq verb_ | generated unique id |
+
+Where:
+* _utxq verb_ is one of `ask`, `offer`, `commitment` or `give`
+* _mtxq verb_ is one of `tell`, `accept`, `obligation` or `take`
+
