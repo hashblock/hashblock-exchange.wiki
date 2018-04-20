@@ -63,7 +63,9 @@ Resource are defined as: S/K/V/SN where:
 * V = Value of resource
 * SN = Optional serial number
 
-### On chain Resource
+Refer to the `asset.proto` file in the `/hashblock/protos' folder for details.
+
+#### On chain Resource
 The *address* for an accepted resource is created from hashing multiple segments and joining to form a merkle tree valid node:
 
 Segment | Value | Bytes | Notes
@@ -80,9 +82,5 @@ For example: 'hashblock.asset.resource.imperial.peanuts'
 Supported unit transactions include:
 * Proposals - For either the creation or modification of a new unit-of-measure asset
 * Voting - Accepting, Rejecting or Rescinding a previous vote.
-
-
-### Resource Transaction Processor
-Processing of all transactions are encapsulated in the resource TP handler.
 
 ## Match
