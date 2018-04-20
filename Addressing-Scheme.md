@@ -5,8 +5,8 @@ Data on the chain is referenced by hashed keys. The data itself is actually stor
 
 With #B we've defined a segmentation convention to enable flexible but consistent address composition and decomposition. There are three primary address groups in #B:
 1. Settings
-2. Unit and Resoure
-3. Match
+2. Match (exchange of things)
+3. Assets (unit of measure and resource)
 
 A table guide will support each groups segmentation model. Where each segment is identified by a conceptual name along with the (bytes position) of the address it occupies.
 
@@ -14,8 +14,8 @@ A table guide will support each groups segmentation model. Where each segment is
 
 The settings determine consortium authorizations and voting thresholds for asset unit proposals. These are currently set in the genesis block.
 
-Namespace (0-2) | Group (3-5) | Dimension (6-8) | Settings (9-11) | Unused (12-34)
-----------|-------|--------|----------|-----------|
+ (0-2) | (3-5) | (6-8) | (9-34)
+----------|-------|--------|----------|
 hashblock | setting | unit | filler (9-34) |
 hashblock | setting | resource | filler (9-34) |
 
@@ -33,5 +33,4 @@ Namespace (0-2) | Family (3-5) | SU (6-8) | ID (9-14) | Unused (15-34) | Example
 ----------|-------|--------|----------|-----------|-----------|
 hashblock | unit | user defined | user defined | | hashblock.unit.meters.unity
 hashblock | resource | user defined | user defined | | hashblock.unit.food.peanuts
-
 
