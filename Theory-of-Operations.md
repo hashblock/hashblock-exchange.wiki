@@ -8,11 +8,21 @@ The #B distributed sawtooth transaction processor families provides:
 
 The #B system operates in both a validation consensus network, which is responsible for ensuring distributed fault tolerent ledger synchronization, and a voting consortium whereas additions of Unit and Resource are voted on by members of a consortium before being approved/set on the block-chain.
 
+## Transaction Processor Registration
+The validator (or validator network) needs to be aware of the transaction family. When any of the  transaction processors (TP) start up, it registers itself to the validator. In order to support a fault tolerant and distributed implementation the TP is registered on each applicable peer validator in the network.
+
+## Genesis Block
+In the #B system, the genesis block contains the batch necessary to support execution of transactions. The genesis block is bootstrapped in one, and only one, node of a validation peer network and contains transactions to:
+
+* Establish `hashblock-setting` data on the block
+* Create `hashblock-asset` proposal containers on the block 
+
 ## Data Addressing
 
 Asset, Setting and Match data constructs are read/written to on the chain using a standard addressing scheme described [Here](https://github.com/hashblock/hashblock-exchange/wiki/Addressing-Scheme)
 
 Understanding the operational model starts with a description of the `hashblock-setting` family capabilities.
+
 ## Setting
 The `hashblock-setting` family TP is provided to support containment of settings, currently focused on Assets, that include:
 * Voting authorization keys
@@ -22,9 +32,6 @@ The `hashblock-setting` family TP is provided to support containment of settings
 
 ## Asset
 The `hashblock-asset` family TP is oriented around voting operational data units on the block. At this time there are two asset unit types that are supported: Unit of Measure and Resource. These asset units exist to support exchange of value transactions, such as replying to an RFQ.
-
-### Asset Transaction Processor Registration
-The validator (or validator network) needs to be aware of the transaction family. When the  transaction processor (TP) starts up, it registers itself to the validator. In order to support a fault tolerant and distributed implementation the TP is registered on each applicable peer validator in the network.
 
 ### Asset Operations
 The asset processor manages the proposing and voting for assets to be added to the distributed ledger. When the voting consortium reaches the number of acceptance votes threshold, the asset is added to the block.
