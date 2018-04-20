@@ -10,40 +10,42 @@ The #B system operates in both a validation consensus network, which is responsi
 
 ## Data Addressing
 
-Unit, resource and match data constructs are read/written to on the chain using a standard addressing scheme described [Here](https://github.com/hashblock/hashblock-exchange/wiki/Addressing-Scheme)
+Asset, Setting and Match data constructs are read/written to on the chain using a standard addressing scheme described [Here](https://github.com/hashblock/hashblock-exchange/wiki/Addressing-Scheme)
 
-Understanding the operational model starts with a description of the `hashblock-unit` family capabilities.
+Understanding the operational model starts with a description of the `hashblock-asset` family capabilities.
 
-## Unit
+## Asset
+The `hashblock-asset` family TP is oriented around voting operational data units on the block. At this time there are two asset unit types that are supported: Unit of Measure and Resource. These asset units exist to support exchange of value transactions, such as replying to an RFQ.
+
+### Unit of Measure (Unit for short)
 Measurement is a process that uses numbers to describe some physical quantity based on what we can observe. This is done to be able to compare them to each other. We can measure how big things are, how warm they are, how heavy they are, and lots of other features as well. *Units of Measurement* provide standards for comparisons, so that the numbers from measurements refer to the same thing.
 
-### Unit Operation
-The unit processor manages the proposing and voting for a unit of measurement to be added to the distributed ledger. When the voting consortium reaches the number of acceptance votes threshold, the unit is added to the block chain.
+#### Unit Operation
+The asset processor manages the proposing and voting for a unit of measurement to be added to the distributed ledger. When the voting consortium reaches the number of acceptance votes threshold, the unit is added to the block chain.
 
-The unit itself is defined as SU/N/V where:
-* SU = System of measure
-* N = Name of unit
+The unit data block itself is defined as S/K/V where:
+* S = System of measure
+* K = Key name of unit
 * V = Value of unit
 
-### On Chain Unit
+#### On Chain Unit
 The *address* for an accepted unit is created from hashing multiple segments and joining to form a merkle tree valid node:
 
 Segment | Value | Bytes | Notes
 --------|-------| ----- | -----
 1 | 'hashblock' | 0-2 |
-2 | 'unit' | 3-5 |
-3 | 'SU' | 6-8 | E.g. 'imperial', 'metric', etc. Can be user defined
-4 | 'unit of measure name' | 9-34 | User defined
+2 | 'asset' | 3-5 |
+3 | 'unit' | 6-8 |
+3 | 'system' | 9-11 | E.g. 'imperial', 'metric', etc. Can be user defined
+4 | 'key name' | 12-34 | User defined
 
-For example: 'hashblock.unit.imperial.foot'
+Conceptual example: 'hashblock.asset.unit.imperial.meter'
 
-### Unit Transaction Family Registration
+#### Unit Transaction Family Registration
 The validator (or validator network) needs to be aware of the transaction family. When the  transaction processor (TP) starts up, it registers itself to the validator. In order to support a fault tolerant and distributed implementation the TP is registered on each applicable validator in the network.
 
-### Unit Transactions
+#### Unit Transactions
 Supported unit transactions include:
-* Setting authorizations list
-* Setting voting thresholds
 * Proposals
 * Voting
 
