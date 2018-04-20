@@ -19,7 +19,7 @@ In the #B system, the genesis block contains the batch necessary to support exec
 
 ## Data Addressing
 
-Asset, Setting and Match data constructs are read/written to on the chain using a standard addressing scheme described [Here](https://github.com/hashblock/hashblock-exchange/wiki/Addressing-Scheme)
+Setting, Match and Asset data is read from/written to the block (sawtooth merkle tree to be precise) using a standard addressing scheme described [Here](https://github.com/hashblock/hashblock-exchange/wiki/Addressing-Scheme)
 
 Understanding the operational model starts with a description of the `hashblock-setting` family capabilities.
 
