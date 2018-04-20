@@ -1,8 +1,8 @@
 # Overview
-The #B distributed sawtooth transaction families provides:
-* Setting family (hashblock-setting) - Registry for #B operational control (e.g. authorizations, voting thresholds)
-* Asset family (hashblock-asset) - Propose, Vote and Publish for Units of Measure and Resource Assets on-chain data.
-* Match family (hashblock-match) - Balance verification and matching of on-chain exchanges of economic resources between two partner transactions and the prevention of double-matching in a transaction block.
+The #B distributed sawtooth transaction processor families provides:
+* Setting (hashblock-setting) - Registry for #B operational control (e.g. authorizations, voting thresholds)
+* Asset (hashblock-asset) - Propose, Vote and Publish for Units of Measure and Resource Assets on-chain data.
+* Match (hashblock-match) - Balance verification and matching of on-chain exchanges of economic resources between two partner transactions and the prevention of double-matching in a transaction block.
 
 ## Validation Consensus and Voting Consortiums
 
@@ -12,7 +12,13 @@ The #B system operates in both a validation consensus network, which is responsi
 
 Asset, Setting and Match data constructs are read/written to on the chain using a standard addressing scheme described [Here](https://github.com/hashblock/hashblock-exchange/wiki/Addressing-Scheme)
 
-Understanding the operational model starts with a description of the `hashblock-asset` family capabilities.
+Understanding the operational model starts with a description of the `hashblock-setting` family capabilities.
+## Setting
+The `hashblock-setting` family TP is provided to support containment of settings, currently focused on Assets, that include:
+* Voting authorization keys
+* Accept/Reject voting thresholds
+
+## Match
 
 ## Asset
 The `hashblock-asset` family TP is oriented around voting operational data units on the block. At this time there are two asset unit types that are supported: Unit of Measure and Resource. These asset units exist to support exchange of value transactions, such as replying to an RFQ.
@@ -73,8 +79,6 @@ Segment | Value | Bytes | Notes
 2 | 'asset' | 3-5 |
 3 | 'resource' | 6-8 |
 4 | 'system' | 9-11 | E.g. 'imperial', 'metric', etc. Can be user defined
-5 | 'resource name' | 12-34 | User defined
+5 | 'key name' | 12-34 | User defined
 
 For example: 'hashblock.asset.resource.imperial.peanuts'
-
-## Match
