@@ -31,6 +31,8 @@ The unit data block itself is defined as S/K/V where:
 * K = Key name of unit
 * V = Value of unit
 
+Refer to the `asset.proto` file in the `/hashblock/protos' folder for details.
+
 #### On Chain Unit
 The *address* for an accepted unit is created from hashing multiple segments and joining to form a merkle tree valid node:
 
@@ -46,25 +48,20 @@ Conceptual example: 'hashblock.asset.unit.imperial.meter'
 
 #### Unit Transactions
 Supported unit transactions include:
-* Proposals
-* Voting
+* Proposals - For either the creation or modification of a new unit-of-measure asset
+* Voting - Accepting, Rejecting or Rescinding a previous vote.
 
-### Unit Genesis Block
-The unit authorizations and voting threshold are established in the genesis block for the hashblock system. This is only applied at first time initialization of the system.
-
-### Unit Transaction Processor
-Processing of all transactions are encapsulated in the unit TP handler.
-
-## Resource
+### Resource
 A source of supply, support, or aid, especially one that can be readily drawn upon when needed.
 
-### Resource Operation
-The resource processor manages the proposing and voting for a resource to be added to the distributed ledger. When the voting consortium reaches the number of acceptance votes threshold, the resource is added to the block chain.
+#### Resource Operation
+The asset processor manages the proposing and voting for a resource to be added to the distributed ledger. When the voting consortium reaches the number of acceptance votes threshold, the resource is added to the block chain.
 
-Resource are defined as: N/H/SN where:
-* N = Name of Resource
-* H = Hash (Prime number?)
-* SN = Optional Serial Number (optional)
+Resource are defined as: S/K/V/SN where:
+* S = System of measure
+* K = Key name of resource
+* V = Value of resource
+* SN = Optional serial number
 
 ### On chain Resource
 The *address* for an accepted resource is created from hashing multiple segments and joining to form a merkle tree valid node:
@@ -72,20 +69,18 @@ The *address* for an accepted resource is created from hashing multiple segments
 Segment | Value | Bytes | Notes
 --------|-------| ----- | -----
 1 | 'hashblock' | 0-2 |
-2 | 'resource' | 3-5 |
-3 | 'SU' | 6-8 | E.g. 'imperial', 'metric', etc. Can be user defined
-4 | 'resource name' | 9-34 | User defined
+2 | 'asset' | 3-5 |
+3 | 'resource' | 6-8 |
+4 | 'system' | 9-11 | E.g. 'imperial', 'metric', etc. Can be user defined
+5 | 'resource name' | 12-34 | User defined
 
-For example: 'hashblock.resource.imperial.peanuts'
+For example: 'hashblock.asset.resource.imperial.peanuts'
 
-### Resource Family Registration
-Same behavior as [Unit](#unit-transaction-family-registration)
+#### Resource Transactions
+Supported unit transactions include:
+* Proposals - For either the creation or modification of a new unit-of-measure asset
+* Voting - Accepting, Rejecting or Rescinding a previous vote.
 
-### Resource Transactions
-Same transactions, with resource context, as [Unit](#unit-transactions)
-
-### Resource Genesis Block
-Authorizations and voting threshold are established in the genesis block similar to [Unit](#unit-genesis-block).
 
 ### Resource Transaction Processor
 Processing of all transactions are encapsulated in the resource TP handler.
