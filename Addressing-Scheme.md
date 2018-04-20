@@ -5,7 +5,7 @@ Data on the chain is referenced by hashed keys. The data itself is actually stor
 
 With #B we've defined a segmentation convention to enable flexible but consistent address composition and decomposition. There are four primary address groups in #B:
 1. Settings
-2. Asset Proposal and Votes
+2. Asset Proposals and Votes
 3. Assets (unit of measure and resource)
 4. Match (exchange of things)
 
@@ -16,8 +16,8 @@ The settings determine consortium authorizations and voting thresholds for asset
 
  (0-2) | (3-5) | (6-8) | (9-34)
 ----------|-------|--------|----------|
-hashblock | setting | unit | filler (9-34) |
-hashblock | setting | resource | filler (9-34) |
+hashblock | setting | unit | filler |
+hashblock | setting | resource | filler |
 
 ## Asset Proposals and Votes
 Each asset unit has a dedicated proposal and voting storage address. These are currently set in the genesis block during bootstrapping.
@@ -27,16 +27,11 @@ Each asset unit has a dedicated proposal and voting storage address. These are c
 hashblock | asset | proposals | unit | filler |
 hashblock | asset | proposals | resource | filler |
 
-## Asset Units
+## Assets (Units of Measure and Resource)
+When asset units are accepted via a voting consortium they are extracted from the proposal and published on the block. Terms in quotes are defined by the asset value provided by the proposer.
 
-Asset include Unit of Measure and Resource units. Addressing for assets includes X Y Z:
+ (0-2) | (3-5) | (6-8) | (9-11) | (12-34)
+----------|-------|--------|----------|----------|
+hashblock | asset | unit | 'system' | 'key' |
+hashblock | asset | resource | 'system' | 'key' |
 
-1. Unit and Resource entities
-2. Proposal and Voting entities
-
-Refer to the protobuf declaration files in the `proto` folder for more detail.
-
-Namespace (0-2) | Family (3-5) | SU (6-8) | ID (9-14) | Unused (15-34) | Examples
-----------|-------|--------|----------|-----------|-----------|
-hashblock | unit | user defined | user defined | | hashblock.unit.meters.unity
-hashblock | resource | user defined | user defined | | hashblock.unit.food.peanuts
