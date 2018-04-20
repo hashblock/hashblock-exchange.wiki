@@ -1,9 +1,9 @@
 ## Overview
 
-For the hashblock transaction processors (TP):
+For the #B transaction processors (TP):
 
-1. hashblock-resource-tp
-2. hashblock-units-tp
+1. hashblock-asset-tp
+2. hashblock-setting-tp
 3. hashblock-match-tp
 
 We leverage the automated build capability of docker hub that detects new pushes to the github repo and runs `docker build ....` for each of the above listed dockerfiles.
