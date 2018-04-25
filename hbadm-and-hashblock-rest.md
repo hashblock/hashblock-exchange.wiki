@@ -12,3 +12,4 @@ To provide administrators and users with tools to interact with the #B system
 ## hashblock-rest
 #B's REST-API component
 ### endpoints
+/decode/<protobuf>/<encoding>   e.g. /decode/UTXQ/*&ERUEJhUUU=  result: 5 bags of peanuts
