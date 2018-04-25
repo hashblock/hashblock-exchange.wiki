@@ -13,5 +13,5 @@ To provide administrators and users with tools to interact with the #B system
 #B's REST-API component
 ### endpoints
 ```
-GET http://hashblock-rest/decode/<protobuf>/<encoding>   e.g. /decode/UTXQ/*&ERUEJhUUU=  result: 5 bags of peanuts
+CURL GET http://hashblock-rest/decode/<protobuf>/<encoding>   e.g. /decode/UTXQ/*&ERUEJhUUU=  result: 5 bags of peanuts
 ```
