@@ -10,5 +10,5 @@ To provide administrators and users with tools to interact with the #B system
 ## hbadm
 
 ## hashblock-rest
-
-### Endpoints
+#B's REST-API component
+### endpoints
