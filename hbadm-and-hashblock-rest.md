@@ -14,4 +14,11 @@ To provide administrators and users with tools to interact with the #B system
 ### endpoints
 ```
 CURL http://<URI>/hashblock/decode/<address> e.g. /hashblock/decode/UTXQ/*&ERUEJhUUU=  result: 5 bags of peanuts
+
+I need different URL's for PowerApps connectors.
+CURL http://<URI>/hashblock/decode/proposals/<address>
+CURL http://<URI>/hashblock/decode/votes/<address>
+CURL http://<URI>/hashblock/decode/settings/<address>
+CURL http://<URI>/hashblock/decode/utxqs/<address>
+CURL http://<URI>/hashblock/decode/mtxqs/<address>
 ```
