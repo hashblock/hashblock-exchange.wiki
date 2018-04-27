@@ -13,12 +13,15 @@ To provide administrators and users with tools to interact with the #B system
 #B's REST-API component
 ### endpoints
 ```
-CURL http://<URI>/hashblock/decode/<address> e.g. /hashblock/decode/UTXQ/*&ERUEJhUUU=  result: 5 bags of peanuts
-
 I need different URL's for PowerApps connectors.
-CURL http://<URI>/hashblock/decode/proposals/<address>
-CURL http://<URI>/hashblock/decode/votes/<address>
-CURL http://<URI>/hashblock/decode/settings/<address>
-CURL http://<URI>/hashblock/decode/utxqs/<address>
-CURL http://<URI>/hashblock/decode/mtxqs/<address>
+CURL http://<URI>/hashblock/resource-settings/<address>
+CURL http://<URI>/hashblock/resource-proposals/<address>
+CURL http://<URI>/hashblock/resources/<address>
+CURL http://<URI>/hashblock/unit-settings/<address>
+CURL http://<URI>/hashblock/unit-proposals/<address>
+CURL http://<URI>/hashblock/units/<address>
+CURL http://<URI>/hashblock/asks/<address>
+CURL http://<URI>/hashblock/tells/<address>
+CURL http://<URI>/hashblock/utxqs/<address>
+CURL http://<URI>/hashblock/mtxqs/<address>
 ```
