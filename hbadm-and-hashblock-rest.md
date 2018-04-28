@@ -13,7 +13,6 @@ To provide administrators and users with tools to interact with the #B system
 #B's REST-API component
 ### endpoints
 ```
-I need different URL's for PowerApps connectors.
 CURL http://<URI>/hashblock/resource-settings/<address>
 CURL http://<URI>/hashblock/resource-proposals/<address>
 CURL http://<URI>/hashblock/resources/<address>
