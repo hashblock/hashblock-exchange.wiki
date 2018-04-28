@@ -13,14 +13,23 @@ To provide administrators and users with tools to interact with the #B system
 #B's REST-API component
 ### endpoints
 ```
-CURL http://<URI>/hashblock/resource-settings/<address>
-CURL http://<URI>/hashblock/resource-proposals/<address>
-CURL http://<URI>/hashblock/resources/<address>
-CURL http://<URI>/hashblock/unit-settings/<address>
-CURL http://<URI>/hashblock/unit-proposals/<address>
-CURL http://<URI>/hashblock/units/<address>
-CURL http://<URI>/hashblock/asks/<address>
-CURL http://<URI>/hashblock/tells/<address>
-CURL http://<URI>/hashblock/utxqs/<address>
-CURL http://<URI>/hashblock/mtxqs/<address>
+/resource-settings/<address>
+/resource-proposals/<address>
+/resources/<address>
+
+/unit-settings/<address>
+/unit-proposals/<address>
+/units/<address>
+
+/utxqs/<address>
+/asks/<address>
+/commitments/<address>
+/offers/<address>
+/gives/<address>
+
+/mtxqs/<address>
+/tells/<address>
+/accepts/<address>
+/obligations/<address>
+/takes/<address>
 ```
