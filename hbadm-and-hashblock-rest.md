@@ -34,11 +34,4 @@ To provide administrators and users with tools to interact with the #B system
 /takes/<address>
 ```
 
-Lists should return summary data and a link for line item details. For example:
-
-```
-/utxqs/   return { {data:"5 bags of peanuts", link: "/utxqs/DKJWIOJEJ="},{data:"5 bales of hay", link: "/utxqs/DKJWIOJEJ="}}
-
-```
-
 The details link provides raw data.
