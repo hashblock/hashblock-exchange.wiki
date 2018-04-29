@@ -38,7 +38,7 @@ txq list
 Post reciprocating events using hte transaction addresses listed in the previous step.
 ```bash
 txq tell -a <address> -x '$10{usd}' @ '$2{usd}' for 1.bag{peanuts}
-txq tell -a <address> -x '$10{usd}' @ '$2{usd}' for 1.bale{hay}
+txq tell -a <address> -x '$20{usd}' @ '$2{usd}' for 1.bale{hay}
 ```
 If the values, value units, and resource units do not balance the transaction will not be committed to the blockchain.
 
