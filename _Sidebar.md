@@ -7,8 +7,6 @@
 * [Development](https://github.com/hashblock/hashblock-exchange/wiki/Develop)
   1. [Building Locally](https://github.com/hashblock/hashblock-exchange/wiki/Build-Locally)
   2. [Testing](https://github.com/hashblock/hashblock-exchange/wiki/Test)
-  3. [Debugging](https://github.com/hashblock/hashblock-exchange/wiki/Debug)
-  4. [Production Distribution](https://github.com/hashblock/hashblock-exchange/wiki/Production-Distribution)
 * [Execution](https://github.com/hashblock/hashblock-exchange/wiki/Execution)
   1. [setting](https://github.com/hashblock/hashblock-exchange/wiki/Setting)
   2. [asset](https://github.com/hashblock/hashblock-exchange/wiki/Asset)
