@@ -13,5 +13,4 @@
   1. [setting](https://github.com/hashblock/hashblock-exchange/wiki/Setting)
   2. [asset](https://github.com/hashblock/hashblock-exchange/wiki/Asset)
   3. [match](https://github.com/hashblock/hashblock-exchange/wiki/Match)
-  4. [hbadm and hashblock-rest](hbadm-and-hashblock-rest)
 
