@@ -106,3 +106,33 @@ Confirm the units-of-measure assets have been loaded by using the 'GET /hashbloc
 
 For more information regarding assets see [[Assets|Theory-of-Operations#asset]]
 
+### 6. Create an initiating transaction
+As noted, the core value proposition of hashblock-exchange is recording of the dual initiating and reciprocating (dualities) events that comprise asset exchanges. To exemplify this, we will use a potential as in an 'ask'/'tell' duality.
+
+An example would be:
+
+One party 'asks': "How much for 5 bags of peanuts". (Where 5 is a quantity value, bags is a unit-of-measure and peanuts are the resource assets respectively).
+
+To which the other party responds by 'telling' the first party: "10 $ USD" and which is based on the ratio of "5 $ USD for 1 bag of peanuts". (Where '$'' and 'bag' are units of measure and 'USD' and 'peanutes' are the resources).
+
+Going back to the browser window:
+
+1. Click on the 'POST /hashblock/ask'
+2. In the 'payload' text entry control, paste in the following json:
+```json
+{
+  "plus": "church",
+  "minus": "turing",
+  "quantity": {
+    "value": "5",
+    "unit": {
+      "key": "bags",
+      "system": "imperial"
+    },
+    "resource": {
+      "key": "peanuts",
+      "system": "food"
+    }
+  }
+}
+```
