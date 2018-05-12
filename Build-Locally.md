@@ -52,7 +52,8 @@ To stop the hashblock-exchange processing, exit out of any shelled images, retur
 docker-compose -f docker/compose/hashblock-local.yaml down
 ```
 
-### Docker for Windows (D4W) and Windows Subsystem for Linux (WSL)
+### Windows
+#### Docker for Windows (D4W) and Windows Subsystem for Linux (WSL)
 WSL and D4w do not agree on the path structure. WSL ads /mnt to a folder path (e.g. /mnt/c) and D4W only understand folders that start with /<drive> e.g. /c. Add the following to your ~/.bashrc file to fix this problem. You do need to provide your password.
 ```bash
 export DOCKER_HOST='tcp://0.0.0.0:2375'

@@ -1,7 +1,7 @@
 
 The hashblock-exchange repo is equiped with batteries for a quick start and demonstration of value.
 
-Note: If you are a Windows user, see [Windows Users](https://github.com/hashblock/hashblock-exchange/wiki/Build-Locally)
+Note: If you are a Windows user, see [[Windows Docker Users|Build-Locally#windows]]
 
 ### 1. Download the hashblock-exchange Github repository:
 
