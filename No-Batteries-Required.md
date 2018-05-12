@@ -33,5 +33,5 @@ To load a predefined set of assets (units-of-measure and resources), open a new 
 
 ```bash
 $ docker exec -it hashblock-admin bash
-\# hbadm batch asset --file /project/hashblock-exchange/sampledata/asset_batch.json
+root@c03622398ff5:# hbadm batch asset --file /project/hashblock-exchange/sampledata/asset_batch.json
 ```
