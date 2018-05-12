@@ -106,7 +106,7 @@ Confirm the units-of-measure assets have been loaded by using the 'GET /hashbloc
 
 For more information regarding assets see [[Assets|Theory-of-Operations#asset]]
 
-### 6. Create an initiating transaction
+### 6. Create an exchange
 As noted, the core value proposition of hashblock-exchange is recording of the initiating and reciprocating events (UTXQ and MTXQ duality) that comprise a value exchange. To exemplify this, we will use the 'ask'/'tell' duality.
 
 An example would be:
@@ -117,7 +117,7 @@ To which Turing responds by  _*telling*_ Church: "That will be 10 $ USD!" and wh
 
 Going back to the browser window:
 
-1. Click on the 'POST /hashblock/ask' endpoint
+1. Click on the *'POST /hashblock/ask'* endpoint
 2. In the 'payload' text entry control paste in the following json:
 
 ```json
@@ -138,8 +138,8 @@ Going back to the browser window:
 }
 ```
 
-3. Click the 'Try it out!' button
-4. Then verify the transaction was successful by clicking on the 'GET /hashblock/asks' endpoint. You should see resuts similar to:
+3. Click the `'Try it out!'` button
+4. Then verify the transaction was successful by clicking on the *'GET /hashblock/asks'* endpoint. You should see resuts similar to:
 ```json
 {
   "data": [
@@ -159,7 +159,7 @@ Going back to the browser window:
 
 In the system, what we've created is considered an _unmatched transaction_ or UTXQ. Let's remedy that.
 
-1. Click on the 'POST /hashblock/tell' endpoint
+1. Click on the *'POST /hashblock/tell'* endpoint
 2. Paste the following into the payload window:
 ```json
 {
@@ -203,9 +203,9 @@ In the system, what we've created is considered an _unmatched transaction_ or UT
   }
 }
 ```
-4. Change the _*"utxq_address"*_ to the address you copied from step #5 in the _*asks*_ results
-5. Click the 'Try it out!' button
-6. Then verify the transaction was successful by clicking on the 'GET /hashblock/tells' endpoint. You should see resuts similar to:
+4. Overwrite the _*"utxq_address"*_ value with the address you copied from step #5 in the _*asks*_ results on your system
+5. Click the `'Try it out!'` button
+6. Verify the transaction was successful by clicking on the *'GET /hashblock/tells'* endpoint. You should see resuts similar to:
 ```json
 {
   "data": [
@@ -221,3 +221,8 @@ In the system, what we've created is considered an _unmatched transaction_ or UT
   "operation": "tell"
 }
 ```
+
+To explore the depper aspects of the topics demonstrated, visit the [[Theory of Operations|Theory-of-Operations]] page.
+
+Enjoy!
+
