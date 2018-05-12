@@ -38,9 +38,11 @@ root@c03622398ff5:# hbadm batch asset --file /project/hashblock-exchange/sampled
 
 ### 5. Confirm assets load
 hashblock-exchange includes a RESTful application called `hashblock-rest` (ingenious, right?) supporting the viewing of existing assets and exchanges. From your browser window, load the generic hashblock-rest UI by entering either `localhost:8000`, `http://localhost:8000` or `http://127.0.0.1:8000`and:
-1 Click on the 'List Operations' option on the right side of the screen. This will expand all the entry points to hashblock-rest
-2 Find the 'GET /hashblock/resources' endpoint and expand by clicking on it
-3 Click the 'Try it out!' button
+
+1. Click on the 'List Operations' option on the right side of the screen. This will expand all the entry points to hashblock-rest
+2. Find the 'GET /hashblock/resources' endpoint and expand by clicking on it
+3. Click the 'Try it out!' button
+
 You should see something similar to this:
 ```json
 {
