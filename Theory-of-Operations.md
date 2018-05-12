@@ -39,18 +39,18 @@ Supported asset transactions include:
 * Voting - Accepting, Rejecting or Rescinding a previously made vote.
 
 ### Unit of Measure (Unit for short)
-Measurement is a process that uses numbers to describe some physical quantity based on what we can observe. This is done to be able to compare them to each other. We can measure how big things are, how warm they are, how heavy they are, and lots of other features as well. *Units of Measurement* provide standards for comparisons, so that the numbers from measurements refer to the same thing.
+Measurement is a process that uses prime numbers to describe some physical quantity based on what we can observe. This is done to be able to compare them to each other. We can measure how big things are, how warm they are, how heavy they are, and lots of other features as well. *Units of Measurement* provide standards for comparisons, so that the numbers from measurements refer to the same thing.
 
 #### Unit Data
 The unit data block itself is defined as S/K/V where:
 * S = System of measure
 * K = Key name of unit
-* V = Value of unit
+* V = Value of unit (unique prime number in the unit domain)
 
 Refer to the `asset.proto` file in the `/hashblock/protos` folder for details.
 
 #### On Chain Unit
-The *address* for an accepted unit is created from hashing multiple segments and joining to form a merkle tree valid node:
+The *address* for an approved unit is created from hashing multiple segments and joining to form a merkle tree valid node:
 
 Segment | Value | Bytes | Notes
 --------|-------| ----- | -----
@@ -67,11 +67,10 @@ A source of supply, support, or aid, especially one that can be readily drawn up
 
 #### Resource Data
 
-Resource are defined as: S/K/V/SN where:
+Resource are defined as: S/K/V where:
 * S = System of measure
 * K = Key name of resource
-* V = Value of resource
-* SN = Optional serial number
+* V = Value of resource (unique prime number in the resource domain)
 
 Refer to the `asset.proto` file in the `/hashblock/protos` folder for details.
 
