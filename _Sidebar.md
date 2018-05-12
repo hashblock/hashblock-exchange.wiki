@@ -1,4 +1,5 @@
 * [Home](https://github.com/hashblock/hashblock-exchange/wiki)
+* [Quick Start](http://github.com/hashblock/hashblock-exchange/wiki/No-Batteries-Required)
 * [Design](https://github.com/hashblock/hashblock-exchange/wiki/Design)
   1. [Theory of Operations](https://github.com/hashblock/hashblock-exchange/wiki/Theory-of-Operations)
   2. [Addressing Scheme](https://github.com/hashblock/hashblock-exchange/wiki/Addressing-Scheme)
