@@ -107,18 +107,19 @@ Confirm the units-of-measure assets have been loaded by using the 'GET /hashbloc
 For more information regarding assets see [[Assets|Theory-of-Operations#asset]]
 
 ### 6. Create an initiating transaction
-As noted, the core value proposition of hashblock-exchange is recording of the dual initiating and reciprocating (dualities) events that comprise asset exchanges. To exemplify this, we will use a potential as in an 'ask'/'tell' duality.
+As noted, the core value proposition of hashblock-exchange is recording of the initiating and reciprocating events (UTXQ and MTXQ duality) that comprise a value exchange. To exemplify this, we will use the 'ask'/'tell' duality.
 
 An example would be:
 
-One party 'asks': "How much for 5 bags of peanuts". (Where 5 is a quantity value, bags is a unit-of-measure and peanuts are the resource assets respectively).
+Church _*asks*_ Turing: "How much for 5 bags of peanuts?". (Where 5 is a quantity value, bags is a unit-of-measure and peanuts are the resource assets respectively).
 
-To which the other party responds by 'telling' the first party: "10 $ USD" and which is based on the ratio of "5 $ USD for 1 bag of peanuts". (Where '$'' and 'bag' are units of measure and 'USD' and 'peanutes' are the resources).
+To which Turing responds by  _*telling*_ Church: "That will be 10 $ USD!" and which is based on the ratio of "2 $ USD for 1 bags of peanuts".
 
 Going back to the browser window:
 
-1. Click on the 'POST /hashblock/ask'
-2. In the 'payload' text entry control, paste in the following json:
+1. Click on the 'POST /hashblock/ask' endpoint
+2. In the 'payload' text entry control paste in the following json:
+
 ```json
 {
   "plus": "church",
@@ -134,5 +135,89 @@ Going back to the browser window:
       "system": "food"
     }
   }
+}
+```
+
+3. Click the 'Try it out!' button
+4. Then verify the transaction was successful by clicking on the 'GET /hashblock/asks' endpoint. You should see resuts similar to:
+```json
+{
+  "data": [
+    {
+      "plus": "church",
+      "text": "5 bag of {peanuts}",
+      "link": "http://localhost:8000/hashblock/ask/957682cc7a07c026596ee64308dd45761c38fe190484a8703b10950fa881e873eed2ac",
+      "minus": "turing"
+    }
+  ],
+  "dimension": "utxq",
+  "family": "match",
+  "operation": "ask"
+}
+```
+5. Copy the long hex address in the 'link' as you will need it for Turing's respone
+
+In the system, what we've created is considered an _unmatched transaction_ or UTXQ. Let's remedy that.
+
+1. Click on the 'POST /hashblock/tell' endpoint
+2. Paste the following into the payload window:
+```json
+{
+  "plus": "turing",
+  "minus": "church",
+  "quantity": {
+    "value": "10",
+    "unit": {
+      "system": "imperial",
+      "key": "$"
+    },
+    "resource": {
+      "system": "currency",
+      "key": "USD"
+    }
+  },
+  "utxq_address": "957682cc7a07c026596ee64308dd45761c38fe190484a8703b10950fa881e873eed2ac",
+  "ratio": {
+    "numerator": {
+      "value": "2",
+      "unit": {
+        "system": "imperial",
+        "key": "$"
+      },
+      "resource": {
+        "system": "currency",
+        "key": "USD"
+      }
+    },
+    "denominator": {
+      "value": "1",
+      "unit": {
+        "system": "imperial",
+        "key": "bags"
+      },
+      "resource": {
+        "system": "food",
+        "key": "peanuts"
+      }
+    }
+  }
+}
+```
+4. Change the _*"utxq_address"*_ to the address you copied from step #5 in the _*asks*_ results
+5. Click the 'Try it out!' button
+6. Then verify the transaction was successful by clicking on the 'GET /hashblock/tells' endpoint. You should see resuts similar to:
+```json
+{
+  "data": [
+    {
+      "plus": "turing",
+      "text": "10 $ of {usd} for 5 bag of {peanuts}",
+      "link": "http://localhost:8000/hashblock/tell/957682cc7a0702d3e289251608dd45761c38fe190484a8703b10950fa881e873eed2ac",
+      "minus": "church"
+    }
+  ],
+  "dimension": "mtxq",
+  "family": "match",
+  "operation": "tell"
 }
 ```
