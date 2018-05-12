@@ -42,64 +42,6 @@ Once running, any of the running containers (hashblock or sawtooth) can be shell
 $ docker exec -it [component name here] bash
 root@2fd6faa664fc:/path#
 ```
-
-{
-	"plus": "church",
-	"minus": "turing",
-	"quantity": {
-		"value": "5",
-		"unit": {
-			"system": "imperial",
-			"key": "bags"
-		},
-		"resource": {
-			"system": "food",
-			"key": "peanuts"
-
-		}
-	}
-}
-
-{
-	"plus": "turing",
-	"minus": "church",
-	"quantity": {
-		"value": "10",
-		"resource": {
-			"system": "currency",
-			"key": "USD"
-		},
-		"unit": {
-			"system": "imperial",
-			"key": "$"
-		}
-	},
-	"utxq_address": "",
-	"ratio": {
-		"denominator": {
-			"value": "1",
-			"resource": {
-				"system": "food",
-				"key": "peanuts"
-			},
-			"unit": {
-				"system": "imperial",
-				"key": "bags"
-			}
-		},
-		"numerator": {
-			"value": "2",
-			"resource": {
-				"system": "currency",
-				"key": "USD"
-			},
-			"unit": {
-				"system": "imperial",
-				"key": "$"
-			}
-		}
-	}
-}
 ### Stopping hashblock-exchange
 To stop the hashblock-exchange processing, exit out of any shelled images, return to the composition terminal window and type Ctrl+C. When the shutdown completes clean up the docker-compose artifacts
 

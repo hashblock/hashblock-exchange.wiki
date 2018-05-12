@@ -15,7 +15,7 @@ The validator (or validator network) needs to be aware of the transaction family
 In the #B system, the genesis block contains the batch necessary to support execution of transactions. The genesis block is bootstrapped in one, and only one, node of a validation peer network and contains transactions to:
 
 * Establish `hashblock-setting` data on the block
-* Create `hashblock-asset` proposal containers on the block 
+* Create `hashblock-asset` proposal containers on the block
 
 ## Data Addressing
 
@@ -27,8 +27,6 @@ Understanding the operational model starts with a description of the `hashblock-
 The `hashblock-setting` family TP is provided to support containment of settings, currently focused on Assets, that include:
 * Voting authorization keys
 * Accept/Reject voting thresholds
-
-## Match
 
 ## Asset
 The `hashblock-asset` family TP is oriented around voting operational data units on the block. At this time there are two asset unit types that are supported: Unit of Measure and Resource. These asset units exist to support exchange of value transactions, such as replying to an RFQ.
@@ -49,20 +47,20 @@ The unit data block itself is defined as S/K/V where:
 * K = Key name of unit
 * V = Value of unit
 
-Refer to the `asset.proto` file in the `/hashblock/protos' folder for details.
+Refer to the `asset.proto` file in the `/hashblock/protos` folder for details.
 
 #### On Chain Unit
 The *address* for an accepted unit is created from hashing multiple segments and joining to form a merkle tree valid node:
 
 Segment | Value | Bytes | Notes
 --------|-------| ----- | -----
-1 | 'hashblock' | 0-2 |
-2 | 'asset' | 3-5 |
-3 | 'unit' | 6-8 |
-4 | 'system' | 9-11 | E.g. 'imperial', 'metric', etc. Can be user defined
+1 | 'hashblock' | 0-2 | Fixed
+2 | 'asset' | 3-5 | Fixed
+3 | 'unit' | 6-8 | Fixed
+4 | 'system' | 9-11 | E.g. 'imperial', etc. Can be user defined (but really shouldn't)
 5 | 'key name' | 12-34 | User defined
 
-Conceptual example: 'hashblock.asset.unit.imperial.meter'
+Conceptual example: 'hashblock.asset.unit.imperial.bags'
 
 ### Resource
 A source of supply, support, or aid, especially one that can be readily drawn upon when needed.
@@ -75,17 +73,20 @@ Resource are defined as: S/K/V/SN where:
 * V = Value of resource
 * SN = Optional serial number
 
-Refer to the `asset.proto` file in the `/hashblock/protos' folder for details.
+Refer to the `asset.proto` file in the `/hashblock/protos` folder for details.
 
 #### On chain Resource
 The *address* for an accepted resource is created from hashing multiple segments and joining to form a merkle tree valid node:
 
 Segment | Value | Bytes | Notes
 --------|-------| ----- | -----
-1 | 'hashblock' | 0-2 |
-2 | 'asset' | 3-5 |
-3 | 'resource' | 6-8 |
-4 | 'system' | 9-11 | E.g. 'imperial', 'metric', etc. Can be user defined
+1 | 'hashblock' | 0-2 | Fixed
+2 | 'asset' | 3-5 | Fixed
+3 | 'resource' | 6-8 | Fixed
+4 | 'system' | 9-11 | E.g. 'food', etc. Can be user defined
 5 | 'key name' | 12-34 | User defined
 
-For example: 'hashblock.asset.resource.imperial.peanuts'
+For example: 'hashblock.asset.resource.food.peanuts'
+
+## Match
+
