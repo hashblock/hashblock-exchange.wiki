@@ -33,7 +33,7 @@ In order to demonstrate the match-tp it is necessary to leverage the hashblock-e
 
 ```bash
 $ docker exec -it hashblock-admin bash
-root@c03622398ff5:# hbadm batch asset --file /project/hashblock-exchange/sampledata/asset_batch.json
+root@c03622398ff5:/path# hbadm batch asset --file /project/hashblock-exchange/sampledata/asset_batch.json
 ```
 
 ### 5. Confirm assets load
