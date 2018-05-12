@@ -104,5 +104,5 @@ Confirm the units-of-measure assets have been loaded by using the 'GET /hashbloc
 }
 ```
 
-For more information regarding assets see [[Assets|Theory-of-Operations(#asset)]]
+For more information regarding assets see [[Assets|Theory-of-Operations#asset]]
 
