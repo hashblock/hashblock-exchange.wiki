@@ -139,7 +139,7 @@ Going back to the browser window:
 ```
 
 3. Click the `'Try it out!'` button
-4. Then verify the transaction was successful by clicking on the _'GET /hashblock/asks'_ endpoint. You should see resuts similar to:
+4. Then verify the transaction was successful by clicking on the _'GET /hashblock/asks'_ endpoint. You should see results similar to:
 ```json
 {
   "data": [
@@ -155,7 +155,7 @@ Going back to the browser window:
   "operation": "ask"
 }
 ```
-5. Copy the long hex address portion from the 'link' key as you will need it for Turing's respone
+5. Copy the long hex address portion from the 'link' key as you will need it for Turing's response
 
 In the system, what we've created is considered an _unmatched transaction_ or UTXQ. Let's remedy that.
 
@@ -222,7 +222,7 @@ In the system, what we've created is considered an _unmatched transaction_ or UT
 }
 ```
 
-To explore the depper aspects of the topics demonstrated, visit the [[Theory of Operations|Theory-of-Operations]] page.
+To explore the deeper aspects of the topics demonstrated, visit the [[Theory of Operations|Theory-of-Operations]] page.
 
 Enjoy!
 
