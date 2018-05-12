@@ -27,11 +27,79 @@ $ docker-compose -f docker/compose/hashblock-local.yaml up
 The first execution may take a bit to start up due to the download of the `hyperledger/sawtooth` services from DockerHub. Subsequent executions should not take as long.
 
 ### 4. Seed hashblock assets
-The hashblock-exchange _match_ transaction family uses Unmatched Transaction Quantity (UTXQ) and Matched Transaction Quantity (MTXQ) transactions to record the dual initiating and reciprocating events that comprise a asset exchange.
+The hashblock-exchange *_match_* transaction family (match-tp) uses Unmatched Transaction Quantity (UTXQ) and Matched Transaction Quantity (MTXQ) transactions to record the dual initiating and reciprocating events that comprise a asset exchange.
 
-To load a predefined set of assets (units-of-measure and resources), open a new terminal window on your machine and shell into the `hashblock-admin` container to run the asset batch loader :
+In order to demonstrate the match-tp it is necessary to leverage the hashblock-exchange *_asset_* transaction family (asset-tp), which is responsible for the proposal of and voting acceptance of new asset types (units-of-measure and resources) on the chain. There is a sample file to seed a few assets onto the chain. Open a new terminal window on your machine and shell into the `hashblock-admin` container to run the asset batch loader:
 
 ```bash
 $ docker exec -it hashblock-admin bash
 root@c03622398ff5:# hbadm batch asset --file /project/hashblock-exchange/sampledata/asset_batch.json
 ```
+
+### 5. Confirm assets load
+hashblock-exchange includes a RESTful application called `hashblock-rest` (ingenious, right?) supporting the viewing of existing assets and exchanges. From your browser window, load the generic hashblock-rest UI by entering either `localhost:8000`, `http://localhost:8000` or `http://127.0.0.1:8000`and:
+1 Click on the 'List Operations' option on the right side of the screen. This will expand all the entry points to hashblock-rest
+2 Find the 'GET /hashblock/resources' endpoint and expand by clicking on it
+3 Click the 'Try it out!' button
+You should see something similar to this:
+```json
+{
+  "dimension": "resource",
+  "family": "asset",
+  "data": [
+    {
+      "link": "http://localhost:8000/hashblock/resource/95768292a8fd5bb58965ec1c84240392786f6c8903c835db341bf83ef9c99ef8166486",
+      "name": "USD",
+      "system": "currency",
+      "value": "7"
+    },
+    {
+      "link": "http://localhost:8000/hashblock/resource/95768292a8fd5bb589c235540af534e2566045444a5cf702da28a024de63e9e484cbb3",
+      "name": "peanuts",
+      "system": "food",
+      "value": "3"
+    },
+    {
+      "link": "http://localhost:8000/hashblock/resource/95768292a8fd5bb589c235546700f676551a0094ce8741fc30495c12d06cd25873ad28",
+      "name": "hay",
+      "system": "food",
+      "value": "13"
+    }
+  ]
+}
+```
+Confirm the units-of-measure assets have been loaded by using the 'GET /hashblock/units' endpoint. You should see results that resemble:
+```json
+{
+  "dimension": "unit",
+  "family": "asset",
+  "data": [
+    {
+      "link": "http://localhost:8000/hashblock/unit/95768292a8fd95638293ece52b2922cf0b61dec428945a2c082d8a541c8430c6c83e79",
+      "name": "bales",
+      "system": "imperial",
+      "value": "11"
+    },
+    {
+      "link": "http://localhost:8000/hashblock/unit/95768292a8fd95638293ece57f71442842b94b05eb073f6262fbbe99719872add283e5",
+      "name": "bags",
+      "system": "imperial",
+      "value": "2"
+    },
+    {
+      "link": "http://localhost:8000/hashblock/unit/95768292a8fd95638293ece5840cfc6285878464c36c9aa819d8373729eda14c3e701f",
+      "name": "$",
+      "system": "imperial",
+      "value": "5"
+    },
+    {
+      "link": "http://localhost:8000/hashblock/unit/95768292a8fd95638293ece5a6c9aeaa1994d59a6cbd6c1447b91c74da5a9d1f969939",
+      "name": "unity",
+      "system": "imperial",
+      "value": "1"
+    }
+  ]
+}
+```
+TODO: Provide link to description of assets
+
