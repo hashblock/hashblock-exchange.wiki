@@ -103,5 +103,7 @@ Confirm the units-of-measure assets have been loaded by using the 'GET /hashbloc
   ]
 }
 ```
-TODO: Provide link to description of assets
+
+For more information regarding assets see [[Assets|Theory-of-Operations]]
+
 
