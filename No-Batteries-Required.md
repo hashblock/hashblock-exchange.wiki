@@ -117,8 +117,8 @@ To which Turing responds by  _*telling*_ Church: "That will be 10 $ USD!" and wh
 
 Going back to the browser window:
 
-1. Click on the *'POST /hashblock/ask'* endpoint
-2. In the 'payload' text entry control paste in the following json:
+1. Click on the _'POST /hashblock/ask'_ endpoint
+2. In the 'payload' text entry control paste in the following:
 
 ```json
 {
@@ -139,7 +139,7 @@ Going back to the browser window:
 ```
 
 3. Click the `'Try it out!'` button
-4. Then verify the transaction was successful by clicking on the *'GET /hashblock/asks'* endpoint. You should see resuts similar to:
+4. Then verify the transaction was successful by clicking on the _'GET /hashblock/asks'_ endpoint. You should see resuts similar to:
 ```json
 {
   "data": [
@@ -155,11 +155,11 @@ Going back to the browser window:
   "operation": "ask"
 }
 ```
-5. Copy the long hex address in the 'link' as you will need it for Turing's respone
+5. Copy the long hex address portion from the 'link' key as you will need it for Turing's respone
 
 In the system, what we've created is considered an _unmatched transaction_ or UTXQ. Let's remedy that.
 
-1. Click on the *'POST /hashblock/tell'* endpoint
+1. Click on the _'POST /hashblock/tell'_ endpoint
 2. Paste the following into the payload window:
 ```json
 {
@@ -205,7 +205,7 @@ In the system, what we've created is considered an _unmatched transaction_ or UT
 ```
 4. Overwrite the _*"utxq_address"*_ value with the address you copied from step #5 in the _*asks*_ results on your system
 5. Click the `'Try it out!'` button
-6. Verify the transaction was successful by clicking on the *'GET /hashblock/tells'* endpoint. You should see resuts similar to:
+6. Verify the transaction was successful by clicking on the _'GET /hashblock/tells'_ endpoint. You should see resuts similar to:
 ```json
 {
   "data": [
