@@ -22,7 +22,7 @@ i<sub>q</sub> * n<sub>q</sub> - d<sub>q</sub> * r<sub>q</sub> + 1 = s<sub>q</sub
 product(s<sub>q</sub>) = 1 for q in {0..2}
 </div>
 
-Rewrite as statements of the form a * b = c
+Rewrite as statements of the form c = a * b
 
 1. in<sub>0</sub> =  i<sub>0</sub> * n<sub>0</sub>
 2. dr<sub>0</sub> =  d<sub>0</sub> * r<sub>0</sub>
@@ -41,3 +41,5 @@ Rewrite as statements of the form a * b = c
 
 13. ss =  s<sub>0</sub> * s<sub>1</sub>
 14. out =  s<sub>2</sub> * ss
+
+Create R1CS as zkSNARK library relation.
