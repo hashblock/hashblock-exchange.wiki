@@ -78,14 +78,14 @@ Confirm the units-of-measure assets have been loaded by using the 'GET /hashbloc
   "data": [
     {
       "link": "http://localhost:8000/hashblock/unit/95768292a8fd95638293ece52b2922cf0b61dec428945a2c082d8a541c8430c6c83e79",
-      "name": "bales",
-      "system": "imperial",
+      "name": "bale",
+      "system": "purchasing",
       "value": "11"
     },
     {
       "link": "http://localhost:8000/hashblock/unit/95768292a8fd95638293ece57f71442842b94b05eb073f6262fbbe99719872add283e5",
-      "name": "bags",
-      "system": "imperial",
+      "name": "bag",
+      "system": "purchasing",
       "value": "2"
     },
     {
@@ -127,8 +127,8 @@ Going back to the browser window:
   "quantity": {
     "value": "5",
     "unit": {
-      "key": "bags",
-      "system": "imperial"
+      "key": "bag",
+      "system": "purchasing"
     },
     "resource": {
       "key": "peanuts",
@@ -145,7 +145,7 @@ Going back to the browser window:
   "data": [
     {
       "plus": "church",
-      "text": "5 bag of {peanuts}",
+      "text": "5 bag of peanuts",
       "link": "http://localhost:8000/hashblock/ask/957682cc7a07c026596ee64308dd45761c38fe190484a8703b10950fa881e873eed2ac",
       "minus": "turing"
     }
@@ -192,8 +192,8 @@ In the system, what we've created is considered an _unmatched transaction_ or UT
     "denominator": {
       "value": "1",
       "unit": {
-        "system": "imperial",
-        "key": "bags"
+        "system": "purchasing",
+        "key": "bag"
       },
       "resource": {
         "system": "food",
@@ -211,7 +211,7 @@ In the system, what we've created is considered an _unmatched transaction_ or UT
   "data": [
     {
       "plus": "turing",
-      "text": "10 $ of {usd} for 5 bag of {peanuts}",
+      "text": "10 $ of USD for 5 bag of peanuts",
       "link": "http://localhost:8000/hashblock/tell/957682cc7a0702d3e289251608dd45761c38fe190484a8703b10950fa881e873eed2ac",
       "minus": "church"
     }
