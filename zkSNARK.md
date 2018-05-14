@@ -19,6 +19,8 @@ Rewrite as conjuction of three balancing equation using a slack variable.
 
 <div>
 i<sub>q</sub> * n<sub>q</sub> - d<sub>q</sub> * r<sub>q</sub> + 1 = s<sub>q</sub> for q in {0..2}
+</div>
+<div>
 product(s<sub>q</sub>) = 1 for q in {0..2}
 </div>
 
