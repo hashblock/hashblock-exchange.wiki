@@ -1,4 +1,4 @@
-# zkSNARK
+# Hashblock zkSNARK
 
 * We are using the libsnark library.
 * The mtxq balancing equation validation is the match transaction family is replaced with a zkSNARK protocol.
@@ -20,7 +20,7 @@ Rewrite as conjuction of three balancing equation using a slack variable.
 <div>
 i<sub>q</sub> * n<sub>q</sub> - d<sub>q</sub> * r<sub>q</sub> + 1 = s<sub>q</sub> for q in {0..2}
 </div>
-
+<p></p>
 <div>
 product(s<sub>q</sub>) = 1 for q in {0..2}
 </div>
