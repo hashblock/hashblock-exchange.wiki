@@ -38,10 +38,20 @@ hashblock | asset | resource | 'system' | 'key' |
 ## Match
 Initiating (UTXQ) and reciprocating (MTXQ) exchanges are individually represented on the block.
 
- (0-2) | (3-5) | (6-8) | (9-11) | (12-34)
-----------|-------|--------|----------|----------|
-hashblock | match | utxq | _utxq verb_ | generated unique id |
+### version 0.1.0
+
+ (0-2) | (3-5) | (6-8) | (9-11) | (12-34) | Notes |
+----------|-------|--------|----------|----------|-|
+hashblock | match | utxq | _utxq verb_ | generated unique id | Data has unmatched/matched indicator
 hashblock | match | mtxq | _mtxq verb_ | generated unique id |
+
+### version 0.2.0
+
+ (0-2) | (3-5) | (6-8) | (9-11) | (12) | (13-34) | Notes
+----------|-------|--------|----------|-|----------|-|
+hashblock | match | utxq | _utxq verb_ | 0 | generated unique id | 0 indicates unmatched initiate
+hashblock | match | utxq | _utxq verb_ | 1 | generated unique id | 1 indicates matched initiiate
+hashblock | match | mtxq | _mtxq verb_ | 0 |generated unique id |
 
 Where:
 * _utxq verb_ is one of `ask`, `offer`, `commitment` or `give`
