@@ -5,7 +5,7 @@
   2. [Addressing Scheme](https://github.com/hashblock/hashblock-exchange/wiki/Addressing-Scheme)
   3. [Event Subscription]()
   4. [Test Net](https://github.com/hashblock/hashblock-exchange/wiki/Test-Net)
-  5. [zkSNARk](https://github.com/hashblock/hashblock-exchange/wiki/zkSNARK)
+  5. [zkSNARK](https://github.com/hashblock/hashblock-exchange/wiki/zkSNARK)
 * [Development](https://github.com/hashblock/hashblock-exchange/wiki/Develop)
   1. [Building Locally](https://github.com/hashblock/hashblock-exchange/wiki/Build-Locally)
   2. [Testing](https://github.com/hashblock/hashblock-exchange/wiki/Test)
