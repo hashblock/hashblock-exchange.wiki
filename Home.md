@@ -1,4 +1,9 @@
-# Development practices
+## Design Principles
+We intend to follow these principles as they align to our primary goal inentions
+1. Immutable Data
+2. Encrypted data in flight and at rest
+
+## Development practices
 
 - This repo comprises a number of HyperLedger/Sawtooth transaction families. Reasonably align the repo folder structure and file naming conventions with the sawtooth-core repo. Temporarily use the same development tools that are used in sawtooth-core as well. This makes it easier to contribute to both repositories.
 
