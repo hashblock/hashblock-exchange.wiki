@@ -3,7 +3,7 @@ While there may be exceptions, and there are, we intend to follow these principl
 
 1. Immutable data
 2. Encrypted data in flight and at rest
-3. Transaction anonymity 
+3. Transaction and identity anonymity 
 
 ## Development practices
 
