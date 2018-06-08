@@ -1,7 +1,7 @@
 ## hasblock-exchange design principles
 While there may be exceptions, and there are, we intend to follow these principles as they align to our primary value proposition goals
 
-1. Immutable Data
+1. Immutable data
 2. Encrypted data in flight and at rest
 3. Transaction anonymity 
 
