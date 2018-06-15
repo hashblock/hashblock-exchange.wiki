@@ -30,28 +30,19 @@ hashblock | asset | proposals | resource | filler |
 ## Assets (Units of Measure and Resource)
 When asset units are accepted via a voting consortium they are extracted from the proposal and published on the block. Terms in quotes are defined by the asset value provided by the proposer.
 
- (0-2) | (3-5) | (6-8) | (9-11) | (12-34)
-----------|-------|--------|----------|----------|
-hashblock | asset | unit | 'system' | 'key' |
-hashblock | asset | resource | 'system' | 'key' |
+ (0-2) | (3-5) | (6) | (7-9) | (10-12) | (13-34)
+----------|-------|-|-------|----------|----------|
+hashblock | asset | unit | 'system' | 'key' | system generated prime |
+hashblock | asset | resource | 'system' | 'key' | system generated prime |
 
 ## Match
 Initiating (UTXQ) and reciprocating (MTXQ) exchanges are individually represented on the block.
-
-### version 0.1.0
-
- (0-2) | (3-5) | (6-8) | (9-11) | (12-34) | Notes |
-----------|-------|--------|----------|----------|-|
-hashblock | match | utxq | _utxq verb_ | generated unique id | Data has unmatched/matched indicator
-hashblock | match | mtxq | _mtxq verb_ | generated unique id |
-
-### version 0.2.0
 
  (0-2) | (3-5) | (6-8) | (9-11) | (12) | (13-34) | Notes
 ----------|-------|--------|----------|-|----------|-|
 hashblock | match | utxq | _utxq verb_ | 0 | generated unique id | 0 indicates unmatched initiate
 hashblock | match | utxq | _utxq verb_ | 1 | generated unique id | 1 indicates matched initiiate
-hashblock | match | mtxq | _mtxq verb_ | 0 |generated unique id |
+hashblock | match | mtxq | _mtxq verb_ | 0 | generated unique id |
 
 Where:
 * _utxq verb_ is one of `ask`, `offer`, `commitment` or `give`
