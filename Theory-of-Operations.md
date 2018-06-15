@@ -19,7 +19,7 @@ In the #B system, the genesis block contains the batch necessary to support exec
 
 ## Data Addressing
 
-Setting, Match and Asset data is read from/written to the block (sawtooth merkle tree to be precise) using a standard addressing scheme described [Here](https://github.com/hashblock/hashblock-exchange/wiki/Addressing-Scheme)
+Setting, Match and Asset data is read from/written to the block (sawtooth Merkle Trie to be precise) using a standard addressing scheme described [Here](https://github.com/hashblock/hashblock-exchange/wiki/Addressing-Scheme)
 
 Understanding the operational model starts with a description of the `hashblock-setting` family capabilities.
 
@@ -49,18 +49,6 @@ The unit data block itself is defined as S/K/V where:
 
 Refer to the `asset.proto` file in the `/hashblock/protos` folder for details.
 
-#### On Chain Unit
-The *address* for an approved unit is created from hashing multiple segments and joining to form a merkle tree valid node:
-
-Segment | Value | Bytes | Notes
---------|-------| ----- | -----
-1 | 'hashblock' | 0-2 | Fixed
-2 | 'asset' | 3-5 | Fixed
-3 | 'unit' | 6-8 | Fixed
-4 | 'system' | 9-11 | E.g. 'imperial', etc. Can be user defined (but really shouldn't)
-5 | 'key name' | 12-34 | User defined
-
-Conceptual example: 'hashblock.asset.unit.imperial.bags'
 
 ### Resource
 A source of supply, support, or aid, especially one that can be readily drawn upon when needed.
@@ -74,18 +62,6 @@ Resource are defined as: S/K/V where:
 
 Refer to the `asset.proto` file in the `/hashblock/protos` folder for details.
 
-#### On chain Resource
-The *address* for an accepted resource is created from hashing multiple segments and joining to form a merkle tree valid node:
-
-Segment | Value | Bytes | Notes
---------|-------| ----- | -----
-1 | 'hashblock' | 0-2 | Fixed
-2 | 'asset' | 3-5 | Fixed
-3 | 'resource' | 6-8 | Fixed
-4 | 'system' | 9-11 | E.g. 'food', etc. Can be user defined
-5 | 'key name' | 12-34 | User defined
-
-For example: 'hashblock.asset.resource.food.peanuts'
 
 ## Match
 
