@@ -11,10 +11,11 @@ $ git clone https://github.com/hashblock/hashblock-exchange.git
 
 ### 2. Build the hashblock-exchange system
 
-Build the hashblock administrative, REST and hashblock TP family docker images. The build will also generates the necessary python protobuf files. To begin, change to the root of the hashblock-exchange repo root directory on your machine and:
+Build the hashblock administrative, REST and hashblock TP family docker images. The build will also generates the necessary python protobuf files. We then generate the sawtooth genesis.block for hashblock setup. To begin, change to the root of the hashblock-exchange repo root directory on your machine and enter the following commands:
 
 ```bash
 $ bin/build_all
+$ bin/blockgen
 ```
 
 ### 3. Starting hashblock-exchange
