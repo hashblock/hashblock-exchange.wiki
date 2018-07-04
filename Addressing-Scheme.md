@@ -3,11 +3,12 @@
 
 Data on the chain is referenced by hashed keys. The data itself is actually stored in a Radix Trie that uses chunks of the address to traverse, filter and resolve to data entities. The maximum length of an address is 35 bytes represented as a 70 character hex string.
 
-With #B we've defined a segmentation convention to enable flexible but consistent address composition and decomposition. There are four primary address groups in #B:
+With #B we've defined a segmentation convention to enable flexible but consistent address composition and decomposition. There are five primary address groups in #B:
 1. Settings
-2. Asset Proposals and Votes
-3. Assets (unit of measure and resource)
-4. Match (exchange of things)
+2. Proposals and Votes
+3. Unit (units-of-measure)
+4. Asset (e.g. resources, etc.)
+5. Match (exchange of things)
 
 A table guide will support each groups segmentation model. Where each segment is identified by a conceptual name along with the (bytes position) of the address it occupies.
 
@@ -19,21 +20,27 @@ The settings determine consortium authorizations and voting thresholds for asset
 hashblock | setting | unit | filler |
 hashblock | setting | resource | filler |
 
-## Asset Proposals and Votes
-Each asset unit has a dedicated proposal and voting storage address. These are currently set in the genesis block during bootstrapping.
+## Proposals and Votes
+Proposals and votes applies to Unit and Asset, each with a dedicated proposal and voting storage address. These are currently set in the genesis block during bootstrapping.
 
- (0-2) | (3-5) | (6-8) | (9-11) | (12-34)
-----------|-------|--------|----------|----------|
-hashblock | asset | proposals | unit | filler |
-hashblock | asset | proposals | resource | filler |
+ (0-2) | (3-5) | (6-8) | (9-34)
+----------|-------|--------|----------|
+hashblock | unit | proposals | filler |
+hashblock | asset | proposals | filler |
 
-## Assets (Units of Measure and Resource)
-When asset units are accepted via a voting consortium they are extracted from the proposal and published on the block. Terms in quotes are defined by the asset value provided by the proposer.
+## Unit (Units of Measure)
+When units are accepted via a voting consortium they are extracted from the proposal and published on the block. Terms in quotes are defined by the values provided by the proposer.
 
- (0-2) | (3-5) | (6) | (7-9) | (10-12) | (13-34)
-----------|-------|-|-------|----------|----------|
-hashblock | asset | unit | 'system' | 'key' | system generated prime |
-hashblock | asset | resource | 'system' | 'key' | system generated prime |
+ (0-2) | (3-5) | (6-9) | (10-12) | (13-34)
+----------|-------|-------|----------|----------|
+hashblock | unit | 'system' | 'key' | system generated prime |
+
+## Asset
+When asset entities are accepted via a voting consortium they are extracted from the proposal and published on the block. Terms in quotes are defined by the asset value provided by the proposer.
+
+ (0-2) | (3-5) | (6-9) | (10-12) | (13-34)
+----------|-------|-------|----------|----------|
+hashblock | asset | 'system' | 'key' | system generated prime |
 
 ## Match
 Initiating (UTXQ) and reciprocating (MTXQ) exchanges are individually represented on the block.
