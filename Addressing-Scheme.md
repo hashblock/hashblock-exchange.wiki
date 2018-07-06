@@ -13,7 +13,7 @@ With #B we've defined a segmentation convention to enable flexible but consisten
 A table guide will support each groups segmentation model. Where each segment is identified by a conceptual name along with the (bytes position) of the address it occupies.
 
 ## Settings
-The settings determine consortium authorizations and voting thresholds for asset unit proposals. These are currently set in the genesis block during bootstrapping.
+The settings determine consortium authorizations and voting thresholds for asset and unit proposals. These are currently set in the genesis block during bootstrapping.
 
  (0-2) | (3-5) | (6-8) | (9-34)
 ----------|-------|--------|----------|
