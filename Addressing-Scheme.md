@@ -25,8 +25,8 @@ Proposals and votes applies to Unit and Asset, each with a dedicated proposal an
 
  (0-2) | (3-5) | (6-8) | (9-34)
 ----------|-------|--------|----------|
-hashblock | unit | candidates | filler |
-hashblock | asset | candidates | filler |
+hashblock | candidates | unit | filler |
+hashblock | candidates | asset |  filler |
 
 ## Unit (Units of Measure)
 When units are accepted via a voting consortium they are extracted from the proposal and published on the block. Terms in quotes are defined by the values provided by the proposer.
@@ -54,4 +54,3 @@ hashblock | match | mtxq | _mtxq verb_ | 0 | generated unique id |
 Where:
 * _utxq verb_ is one of `ask`, `offer`, `commitment` or `give`
 * _mtxq verb_ is one of `tell`, `accept`, `obligation` or `take`
-
