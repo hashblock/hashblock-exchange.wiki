@@ -18,7 +18,7 @@ The settings determine consortium authorizations and voting thresholds for asset
  (0-2) | (3-5) | (6-8) | (9-34)
 ----------|-------|--------|----------|
 hashblock | setting | unit | filler |
-hashblock | setting | resource | filler |
+hashblock | setting | asset | filler |
 
 ## Proposals and Votes
 Proposals and votes applies to Unit and Asset, each with a dedicated proposal and voting storage address. These are currently set in the genesis block during bootstrapping.
