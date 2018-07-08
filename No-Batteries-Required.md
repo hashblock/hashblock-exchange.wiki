@@ -27,13 +27,13 @@ $ docker-compose -f docker/compose/hashblock-local.yaml up
 The first execution may take a bit to start up due to the download of the `hyperledger/sawtooth` services from DockerHub. Subsequent executions should not take as long.
 
 ### 4. Seed hashblock assets
-The hashblock-exchange *_match_* transaction family (match-tp) uses Unmatched Transaction Quantity (UTXQ) and Matched Transaction Quantity (MTXQ) transactions to record the dual initiating and reciprocating events that comprise an asset exchange.
+The hashblock-exchange *_match_* transaction family (match-tp) uses Unmatched Transaction Quantity (UTXQ) and Matched Transaction Quantity (MTXQ) transactions to record the dual initiating and reciprocating events that comprise an exchange.
 
-In order to demonstrate the match-tp it is necessary to leverage the hashblock-exchange *_asset_* transaction family (asset-tp), which is responsible for the proposal of and voting acceptance of new asset types (units-of-measure and resources) on the chain. There is a sample file to seed a few assets onto the chain. Open a new terminal window on your machine and shell into the `hashblock-admin` container to run the asset batch loader:
+In order to demonstrate the match-tp it is necessary to leverage the hashblock-exchange *_asset_* and *_unit_* transaction families which are responsible for the proposal of and voting acceptance of new types on the chain. There is a sample file to seed a few assets onto the chain. Open a new terminal window on your machine and shell into the `hashblock-admin` container to run the asset batch loader:
 
 ```bash
 $ docker exec -it hashblock-admin bash
-root@c03622398ff5:/path# hbadm batch asset --file /project/hashblock-exchange/sampledata/asset_batch.json
+root@c03622398ff5:/path# hbadm batch asset --file /project/hashblock-exchange/sampledata/sample_batch.json
 ```
 
 ### 5. Confirm assets load
