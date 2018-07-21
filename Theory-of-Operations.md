@@ -27,12 +27,12 @@ Setting, Exchange, Unit and Asset data is read from/written to the block (sawtoo
 Understanding the operational model starts with a description of the `hashblock-setting` family capabilities.
 
 ## Setting
-The `hashblock-setting` family TP is provided to support containment of settings, currently focused on Assets, that include:
+The `hashblock-setting` family TP is provided to support containment of settings, currently focused on Units and Assets, that include:
 * Voting authorization keys
 * Accept/Reject voting thresholds
 
 ## Asset
-The `hashblock-asset` family TP is oriented around voting operational data units on the block. At this time there are two asset unit types that are supported: Unit of Measure and Resource. These asset units exist to support exchange of value transactions, such as replying to an RFQ.
+The `hashblock-asset` family TP is oriented around voting operational data on the block. Asset data exist to support exchange of value transactions, such as replying to an RFQ.
 
 ### Asset Operations
 The asset processor manages the proposing and voting for assets to be added to the distributed ledger. When the voting consortium reaches the number of acceptance votes threshold, the asset is added to the block.
