@@ -42,15 +42,15 @@ When asset entities are accepted via a voting consortium they are extracted from
 ----------|-------|-------|----------|----------|
 hashblock | asset | 'system' | 'key' | system generated prime |
 
-## Match
+## Exchange
 Initiating (UTXQ) and reciprocating (MTXQ) exchanges are individually represented on the block.
 
  (0-2) | (3-5) | (6-8) | (9-11) | (12) | (13-34) | Notes
 ----------|-------|--------|----------|-|----------|-|
-hashblock | match | utxq | _utxq verb_ | 0 | generated unique id | 0 indicates unmatched initiate
-hashblock | match | utxq | _utxq verb_ | 1 | generated unique id | 1 indicates matched initiiate
-hashblock | match | mtxq | _mtxq verb_ | 0 | generated unique id |
+hashblock | exchange | utxq | _utxq verb_ | 0 | generated unique id | 0 indicates unmatched initiate
+hashblock | exchange | utxq | _utxq verb_ | 1 | generated unique id | 1 indicates matched initiiate
+hashblock | exchange | mtxq | _mtxq verb_ | 0 | generated unique id |
 
 Where:
-* _utxq verb_ is one of `ask`, `offer`, `commitment` or `give`
-* _mtxq verb_ is one of `tell`, `accept`, `obligation` or `take`
+* _utxq verb_ is one of `ask`, `offer`, `commitment` or `give` for example but goal is to make these configurable
+* _mtxq verb_ is one of `tell`, `accept`, `obligation` or `take` for example but goal is to make these configurable
