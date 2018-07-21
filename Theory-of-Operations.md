@@ -1,12 +1,13 @@
 # Overview
 The #B distributed sawtooth transaction processor families provides:
 * Setting (hashblock-setting) - Registry for #B operational control (e.g. authorizations, voting thresholds)
-* Asset (hashblock-asset) - Propose, Vote and Publish for Units of Measure and Resource Assets on-chain data.
-* Match (hashblock-match) - Balance verification and matching of on-chain exchanges of economic resources between two partner transactions and the prevention of double-matching in a transaction block.
+* Asset (hashblock-asset) - Propose, Vote and Publish Assets on-chain data.
+* Unit (hashblock-unit) - Propose, Vote and Publish Units of Measure on-chain data.
+* Exchange (hashblock-exchange) - Balance verification and matching of on-chain exchanges of economic resources between two partner transactions and the prevention of double-matching in a transaction block.
 
 ## Validation Consensus and Voting Consortiums
 
-The #B system operates in both a validation consensus network, which is responsible for ensuring distributed fault tolerent ledger synchronization, and a voting consortium whereas additions of Unit and Resource are voted on by members of a consortium before being approved/set on the block-chain.
+The #B system operates in both a validation consensus network, which is responsible for ensuring distributed fault tolerent ledger synchronization, and a voting consortium whereas additions of Unit and Assets are voted on by members of a consortium before being approved/set on the block-chain.
 
 ## Transaction Processor Registration
 The validator (or validator network) needs to be aware of the transaction family. When any of the  transaction processors (TP) start up, it registers itself to the validator. In order to support a fault tolerant and distributed implementation the TP is registered on each applicable peer validator in the network.
@@ -15,11 +16,13 @@ The validator (or validator network) needs to be aware of the transaction family
 In the #B system, the genesis block contains the batch necessary to support execution of transactions. The genesis block is bootstrapped in one, and only one, node of a validation peer network and contains transactions to:
 
 * Establish `hashblock-setting` data on the block
-* Create `hashblock-asset` proposal containers on the block
+* Create `hashblock-asset` and `hashblock-unit` proposal containers on the block
+* Populate Units sourced from UCUM
+* Populate Currency source from ISO4217
 
 ## Data Addressing
 
-Setting, Match and Asset data is read from/written to the block (sawtooth Merkle Trie to be precise) using a standard addressing scheme described [Here](https://github.com/hashblock/hashblock-exchange/wiki/Addressing-Scheme)
+Setting, Exchange, Unit and Asset data is read from/written to the block (sawtooth Merkle Trie to be precise) using a standard addressing scheme described [Here](https://github.com/hashblock/hashblock-exchange/wiki/Addressing-Scheme)
 
 Understanding the operational model starts with a description of the `hashblock-setting` family capabilities.
 
