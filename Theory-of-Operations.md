@@ -32,7 +32,18 @@ The `hashblock-setting` family TP is provided to support containment of settings
 * Accept/Reject voting thresholds
 
 ## Asset
+A source of supply, support, or aid, especially one that can be readily drawn upon when needed.
+
 The `hashblock-asset` family TP is oriented around voting operational data on the block. Asset data exist to support exchange of value transactions, such as replying to an RFQ.
+
+#### Asset Data
+
+Assets are defined as: S/K/V where:
+* S = System of measure
+* K = Key name of resource
+* V = Value of resource (unique prime number in the resource domain)
+
+Refer to the `asset.proto` file in the `/hashblock/protos` folder for details.
 
 ### Asset Operations
 The asset processor manages the proposing and voting for assets to be added to the distributed ledger. When the voting consortium reaches the number of acceptance votes threshold, the asset is added to the block.
@@ -41,8 +52,9 @@ Supported asset transactions include:
 * Proposals - For either the creation or modification of a new asset
 * Voting - Accepting, Rejecting or Rescinding a previously made vote.
 
-### Unit of Measure (Unit for short)
+## Unit of Measure (Unit for short)
 Measurement is a process that uses prime numbers to describe some physical quantity based on what we can observe. This is done to be able to compare them to each other. We can measure how big things are, how warm they are, how heavy they are, and lots of other features as well. *Units of Measurement* provide standards for comparisons, so that the numbers from measurements refer to the same thing.
+
 
 #### Unit Data
 The unit data block itself is defined as S/K/V where:
@@ -50,21 +62,5 @@ The unit data block itself is defined as S/K/V where:
 * K = Key name of unit
 * V = Value of unit (unique prime number in the unit domain)
 
-Refer to the `asset.proto` file in the `/hashblock/protos` folder for details.
-
-
-### Resource
-A source of supply, support, or aid, especially one that can be readily drawn upon when needed.
-
-#### Resource Data
-
-Resource are defined as: S/K/V where:
-* S = System of measure
-* K = Key name of resource
-* V = Value of resource (unique prime number in the resource domain)
-
-Refer to the `asset.proto` file in the `/hashblock/protos` folder for details.
-
-
-## Match
+Refer to the `unit.proto` file in the `/hashblock/protos` folder for details.
 
