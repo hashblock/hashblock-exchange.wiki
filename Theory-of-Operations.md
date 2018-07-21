@@ -36,7 +36,7 @@ A source of supply, support, or aid, especially one that can be readily drawn up
 
 The `hashblock-asset` family TP is oriented around voting operational data on the block. Asset data exist to support exchange of value transactions, such as replying to an RFQ.
 
-#### Asset Data
+### Asset Data
 
 Assets are defined as: S/K/V where:
 * S = System of measure
@@ -55,12 +55,21 @@ Supported asset transactions include:
 ## Unit of Measure (Unit for short)
 Measurement is a process that uses prime numbers to describe some physical quantity based on what we can observe. This is done to be able to compare them to each other. We can measure how big things are, how warm they are, how heavy they are, and lots of other features as well. *Units of Measurement* provide standards for comparisons, so that the numbers from measurements refer to the same thing.
 
+The `hashblock-unit` family TP is oriented around voting operational data on the block. Unit data exist to support exchange of value transactions, such as replying to an RFQ.
 
-#### Unit Data
+### Unit Data
 The unit data block itself is defined as S/K/V where:
 * S = System of measure
 * K = Key name of unit
 * V = Value of unit (unique prime number in the unit domain)
+
+### Unit Operations
+The unit processor manages the proposing and voting for units of measure to be added to the distributed ledger. When the voting consortium reaches the number of acceptance votes threshold, the unit is added to the block.
+
+Supported unit transactions include:
+* Proposals - For either the creation or modification of a new unit
+* Voting - Accepting, Rejecting or Rescinding a previously made vote.
+
 
 Refer to the `unit.proto` file in the `/hashblock/protos` folder for details.
 
