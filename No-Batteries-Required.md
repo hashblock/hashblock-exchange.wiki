@@ -64,7 +64,7 @@ Going back to the browser window:
 
 ```json
 {
-  "operation": "ask",
+  "operation": "demo.ask",
   "plus": "church",
   "minus": "turing",
   "quantity": {
@@ -91,7 +91,7 @@ In the system, what we've created is considered an _unmatched transaction_ or UT
 2. Paste the following into the payload window:
 ```json
 {
-  "operation": "tell",
+  "operation": "demo.tell",
   "plus": "turing",
   "minus": "church",
   "quantity": {
