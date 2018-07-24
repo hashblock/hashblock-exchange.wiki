@@ -27,9 +27,9 @@ $ docker-compose -f docker/compose/hashblock-local.yaml up
 The first execution may take a bit to start up due to the download of the `hyperledger/sawtooth` services from DockerHub. Subsequent executions should not take as long.
 
 ### 4. Seed hashblock entities
-The hashblock-exchange *_match_* transaction family (match-tp) uses Unmatched Transaction Quantity (UTXQ) and Matched Transaction Quantity (MTXQ) transactions to record the dual initiating and reciprocating events that comprise an exchange.
+The hashblock-exchange *_exchange_* transaction family (exchange-tp) uses Unmatched Transaction Quantity (UTXQ) and Matched Transaction Quantity (MTXQ) transactions to record the dual initiating and reciprocating events that comprise an exchange.
 
-In order to demonstrate the match-tp it is necessary to leverage the hashblock-exchange *_asset_* and *_unit_* transaction families which are responsible for the proposal of and voting acceptance of new types on the chain. In addition to the genesis block creation where we pre-populate *unit* and *asset* entities, there is a sample file to seed a few more of each onto the chain. Open a new terminal window on your machine and shell into the `hashblock-admin` container to run the batch loader:
+In order to demonstrate the exchange-tp it is necessary to leverage the hashblock-exchange *_asset_* and *_unit_* transaction families which are responsible for the proposal of and voting acceptance of new types on the chain. In addition to the genesis block creation, where we pre-populate *unit* and *asset* entities, there is a sample file to seed a few more of each onto the chain. Open a new terminal window on your machine and shell into the `hashblock-admin` container to run the batch loader:
 
 ```bash
 $ docker exec -it hashblock-admin bash
@@ -53,9 +53,9 @@ As noted, the core value proposition of hashblock-exchange is recording of the i
 
 An example would be:
 
-Church _*asks*_ Turing: "How much for 5 bags of peanuts?". (Where 5 is a quantity value, bags is a unit-of-measure and peanuts are the resource assets respectively).
+Church _*asks*_ Turing: "How much for 5 bag of peanuts?". (Where 5 is a quantity value, bag is a unit-of-measure and peanuts are the assets respectively).
 
-To which Turing responds by  _*telling*_ Church: "That will be 10 $ USD!" and which is based on the ratio of "2 $ USD for 1 bags of peanuts".
+To which Turing responds by  _*telling*_ Church: "That will be 10 $ USD!" which is based on the ratio of "2 $ USD for 1 bags of peanuts".
 
 Going back to the browser window:
 
