@@ -3,6 +3,7 @@ The #B distributed sawtooth transaction processor families provides:
 * Setting (hashblock-setting) - Registry for #B operational control (e.g. authorizations, voting thresholds)
 * Asset (hashblock-asset) - Propose, Vote and Publish Assets on-chain data.
 * Unit (hashblock-unit) - Propose, Vote and Publish Units of Measure on-chain data.
+* Commit (hashblock-commit) - Manage Pederson commitments (zero-knowledge) for exchange of minted quantities. 
 * Exchange (hashblock-exchange) - Balance verification and matching of on-chain exchanges of economic resources between two partner transactions and the prevention of double-matching in a transaction block.
 
 ## Validation Consensus and Voting Consortiums
@@ -17,8 +18,9 @@ In the #B system, the genesis block contains the batch necessary to support exec
 
 * Establish `hashblock-setting` data on the block
 * Create `hashblock-asset` and `hashblock-unit` proposal containers on the block
-* Populate Units sourced from UCUM
-* Populate Currency source from ISO4217
+    * Populate Units sourced from UCUM
+    * Populate Currency source from ISO4217
+* Create 'hashblock-commit` containers on the block
 
 ## Data Addressing
 
@@ -72,4 +74,3 @@ Supported unit transactions include:
 
 
 Refer to the `unit.proto` file in the `/hashblock/protos` folder for details.
-
