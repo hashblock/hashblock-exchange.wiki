@@ -20,11 +20,11 @@ In the #B system, the genesis block contains the batch necessary to support exec
 * Create `hashblock-asset` and `hashblock-unit` proposal containers on the block
     * Populate Units sourced from UCUM
     * Populate Currency source from ISO4217
-* Create 'hashblock-commit` containers on the block
+* Create `hashblock-commit` containers on the block
 
 ## Data Addressing
 
-Setting, Exchange, Unit and Asset data is read from/written to the block (sawtooth Merkle Trie to be precise) using a standard addressing scheme described [Here](https://github.com/hashblock/hashblock-exchange/wiki/Addressing-Scheme)
+Hashblock data is read from/written to the block (sawtooth Merkle Trie to be precise) using a standard addressing scheme described [Here](https://github.com/hashblock/hashblock-exchange/wiki/Addressing-Scheme)
 
 Understanding the operational model starts with a description of the `hashblock-setting` family capabilities.
 
@@ -72,5 +72,7 @@ Supported unit transactions include:
 * Proposals - For either the creation or modification of a new unit
 * Voting - Accepting, Rejecting or Rescinding a previously made vote.
 
-
 Refer to the `unit.proto` file in the `/hashblock/protos` folder for details.
+
+## Commit
+Under constructions.
